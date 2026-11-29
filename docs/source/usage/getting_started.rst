@@ -46,7 +46,7 @@ It returns the same ``(values, quality, errors, calc_time, meta)`` tuple as :fun
 
 .. important::
 
-   The figshare record of each dataset holds the same time series for everyone, but two separate feature matrices: one computed with **hctsa** (MATLAB; ``HCTSA_*.mat`` and ``hctsa_datamatrix.csv``, 7335 features for Empirical1000 and 7077 for the 1000×1000 collection) and one computed with **pyhctsa** (Python; ``pyhctsa_2.0.0_features_*.npz``, 6406 features).
+   The figshare record of each dataset holds the same time series for everyone, but two separate feature matrices: one computed with **hctsa** (MATLAB; ``HCTSA_*.mat`` and ``hctsa_datamatrix.csv``, the 6392 features of hctsa v3.0.1) and one computed with **pyhctsa** (Python; ``pyhctsa_2.0.0_features_*.npz``, 6406 features).
    They are not interchangeable: the feature sets differ in which features they contain, in their names and in some of their values.
    :func:`~pyhctsa.utils.get_dataset_features` loads the pyhctsa matrix, the one that matches features you compute with pyhctsa.
    The :doc:`hctsa function mappings </mappings/index>` page maps hctsa function names to their pyhctsa equivalents.
