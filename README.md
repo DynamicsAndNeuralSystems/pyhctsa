@@ -100,6 +100,7 @@ Results are returned as a `pandas.DataFrame` of shape *N* × *F*, where *N* is t
 instances and *F* is the number of time-series features.
 
 For Empirical1000 and the 1000×1000 collection you can skip the computation: `get_dataset_features('e1000')` (or `'1000x1000'`) downloads the full feature matrix that pyhctsa 2.0.0 computed with the default feature set.
+These are pyhctsa features (6406), not the hctsa (MATLAB) feature matrices in the same figshare records, which are a different feature set.
 
 ## Next steps
 

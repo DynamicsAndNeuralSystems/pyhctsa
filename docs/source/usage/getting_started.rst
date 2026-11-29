@@ -44,6 +44,13 @@ and cached in the same way.
 To use the full feature matrix of either dataset without computing it, :func:`~pyhctsa.utils.get_dataset_features` downloads the values that pyhctsa 2.0.0 computed with the default feature set (``get_dataset_features('e1000')`` or ``get_dataset_features('1000x1000')``, about 40 MB each).
 It returns the same ``(values, quality, errors, calc_time, meta)`` tuple as :func:`~pyhctsa.results.load_results`, and row ``ts_{i+1}`` holds the features of series ``i`` of :func:`~pyhctsa.utils.get_dataset`.
 
+.. important::
+
+   The figshare record of each dataset holds the same time series for everyone, but two separate feature matrices: one computed with **hctsa** (MATLAB; ``HCTSA_*.mat`` and ``hctsa_datamatrix.csv``, 7335 features for Empirical1000 and 7077 for the 1000×1000 collection) and one computed with **pyhctsa** (Python; ``pyhctsa_2.0.0_features_*.npz``, 6406 features).
+   They are not interchangeable: the feature sets differ in which features they contain, in their names and in some of their values.
+   :func:`~pyhctsa.utils.get_dataset_features` loads the pyhctsa matrix, the one that matches features you compute with pyhctsa.
+   The :doc:`hctsa function mappings </mappings/index>` page maps hctsa function names to their pyhctsa equivalents.
+
 Note that each time-series instances does not have to be the same length to compute a vector of features. The results of the extraction will be returned in a pandas dataframe of shape 
 N×F, where N is the number of time-series instances and F is the number of time-series features.
 
