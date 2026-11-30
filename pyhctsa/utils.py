@@ -422,20 +422,18 @@ def get_dataset(which: str = "e1000") -> list:
 # datasets, saved with FeatureCalculator.save as .npz and published on figshare as new versions of
 # each dataset's record. Each file's metadata records the configuration hash, the pyhctsa version
 # and commit, and the SHA-256 of the series file it was computed from (``dataset_file_sha256``).
-# TODO: fill in "url" (the figshare file download URL, https://ndownloader.figshare.com/files/<id>)
-# and "doi" (the new versioned DOI) of both records once the files are on figshare.
 _DATASET_FEATURES = {
     "e1000": {
-        "url": None,  # TODO: figshare file URL
-        "doi": None,  # TODO: versioned DOI of the new version of 10.6084/m9.figshare.5436136
+        "url": "https://ndownloader.figshare.com/files/72020305",
+        "doi": "10.6084/m9.figshare.5436136.v12",
         "filename": "pyhctsa_2.0.0_features_e1000.npz",
         "size": 43584812,
         "sha256": "3c79882b8bc01a9a63eebd9e19c9d0416add330b357214a76e486cb2dfcbb3e9",
         "series": _E1000,
     },
     "1000x1000": {
-        "url": None,  # TODO: figshare file URL
-        "doi": None,  # TODO: versioned DOI of the new version of 10.6084/m9.figshare.34013331
+        "url": "https://ndownloader.figshare.com/files/72019087",
+        "doi": "10.6084/m9.figshare.34013331.v2",
         "filename": "pyhctsa_2.0.0_features_1000x1000.npz",
         "size": 40376948,
         "sha256": "a42a6102bd2f68def90a6b8939790a4cc29011382a7cd860b8ad80f5e3e4ffe9",
