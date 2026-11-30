@@ -87,10 +87,70 @@ def test_clear_error_while_the_url_is_unset(which, monkeypatch):
         get_dataset_features(which)
 
 
-@pytest.mark.parametrize("which", ["sinusoid", "noise", "E1000", "unknown"])
+@pytest.mark.parametrize("which", ["sinusoid", "noise", "Noise", "e100", "unknown"])
 def test_only_the_downloadable_datasets_have_features(which):
-    with pytest.raises(ValueError, match="No precomputed features"):
+    with pytest.raises(ValueError, match="No precomputed features") as error:
         get_dataset_features(which)
+    # the message lists the accepted names, aliases included
+    assert str(error.value).endswith("Available options: 'e1000' (or 'Empirical1000'), "
+                                     "'1000x1000' (or 'S1000') (not case-sensitive).")
+
+
+# Dataset names: aliases and case.
+
+ALIASES = [("e1000", name) for name in ["e1000", "E1000", "Empirical1000", "empirical1000", "EMPIRICAL1000"]] \
+    + [("1000x1000", name) for name in ["1000x1000", "1000X1000", "S1000", "s1000"]]
+
+
+@pytest.mark.parametrize("canonical, name", ALIASES
+                         + [("sinusoid", "Sinusoid"), ("noise", "NOISE"), ("noise", "noise")])
+def test_dataset_names_resolve_to_the_canonical_name(canonical, name):
+    assert pyhctsa.utils._canonical_dataset_name(name) == canonical
+
+
+@pytest.mark.parametrize("name", ["unknown", "e100", "empirical", "S100", "", " e1000", None, 1000])
+def test_unknown_dataset_names_are_returned_unchanged(name):
+    assert pyhctsa.utils._canonical_dataset_name(name) is name
+
+
+@pytest.mark.parametrize("canonical, name", ALIASES)
+def test_dataset_features_accept_aliases_and_any_case(canonical, name, publish, tmp_path):
+    publish(canonical, _write(tmp_path / "published.npz", canonical))
+    res = _no_warnings(name)  # the metadata records the canonical name, so nothing warns
+    assert res.meta["dataset"] == canonical
+    assert res.values.equals(_no_warnings(canonical).values)
+
+
+@pytest.fixture
+def local_series(monkeypatch, tmp_path):
+    """Point get_dataset's records of Empirical1000 and the 1000×1000 collection at small local
+    files, with the download cache in a temporary directory."""
+    monkeypatch.setenv("PYHCTSA_DATA_DIR", str(tmp_path / "cache"))
+    rng = np.random.default_rng(0)
+    csv = tmp_path / "e1000.csv"
+    csv.write_text("\n".join(",".join(f"{v:.6f}" for v in rng.normal(size=n)) for n in (5, 8, 6)) + "\n")
+    npz = tmp_path / "series.npz"
+    np.savez(npz, X=rng.normal(size=(4, 7)))
+    for record, path in ((pyhctsa.utils._E1000, csv), (pyhctsa.utils._S1000, npz)):
+        monkeypatch.setitem(record, "url", path.as_uri())
+        monkeypatch.setitem(record, "size", path.stat().st_size)
+        monkeypatch.setitem(record, "sha256", hashlib.sha256(path.read_bytes()).hexdigest())
+
+
+@pytest.mark.parametrize("canonical, name", ALIASES + [("sinusoid", "Sinusoid"), ("noise", "NOISE")])
+def test_get_dataset_accepts_aliases_and_any_case(canonical, name, local_series):
+    got, expected = get_dataset(name), get_dataset(canonical)
+    assert len(got) == len(expected) > 0
+    for x, y in zip(got, expected):
+        np.testing.assert_array_equal(x, y)
+
+
+@pytest.mark.parametrize("name", ["unknown", "e100", "Empirical"])
+def test_get_dataset_rejects_unknown_names_and_lists_the_accepted_ones(name):
+    with pytest.raises(NotImplementedError, match=f"Dataset '{name}' not found") as error:
+        get_dataset(name)
+    assert ("'e1000' (or 'Empirical1000'), '1000x1000' (or 'S1000'), 'sinusoid', 'noise' "
+            "(not case-sensitive)") in str(error.value)
 
 
 def test_warns_when_the_configuration_differs(publish, tmp_path):

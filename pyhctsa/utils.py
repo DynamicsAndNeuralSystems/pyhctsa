@@ -298,6 +298,33 @@ _S1000 = {
     "doi": "10.6084/m9.figshare.34013331.v1",
 }
 
+# Dataset names, shared by get_dataset and get_dataset_features: the canonical names, and aliases
+# that name the same datasets. Names and aliases are matched case-insensitively. "S1000" is the
+# 1000×1000 collection's own short code (its series IDs are ``S1000_<class>_<family>_<index>``).
+_DATASET_NAMES = ("e1000", "1000x1000", "sinusoid", "noise")
+_DATASET_ALIASES = {"Empirical1000": "e1000", "S1000": "1000x1000"}
+
+
+def _canonical_dataset_name(which):
+    """The canonical name of the dataset that ``which`` names, ignoring case and resolving aliases.
+
+    A name that matches no dataset is returned unchanged, for the caller to reject."""
+    if not isinstance(which, str):
+        return which
+    name = which.lower()
+    name = {alias.lower(): canonical for alias, canonical in _DATASET_ALIASES.items()}.get(name, name)
+    return name if name in _DATASET_NAMES else which
+
+
+def _accepted_dataset_names(names) -> str:
+    """The accepted names of the datasets ``names`` (canonical names), aliases included, for an
+    error message."""
+    listed = []
+    for name in names:
+        aliases = [alias for alias, canonical in _DATASET_ALIASES.items() if canonical == name]
+        listed.append(f"'{name}'" + "".join(f" (or '{alias}')" for alias in aliases))
+    return "Available options: " + ", ".join(listed) + " (not case-sensitive)."
+
 
 def _data_cache_dir() -> str:
     """Directory for downloaded datasets.
@@ -362,15 +389,15 @@ def get_dataset(which: str = "e1000") -> list:
     Parameters
     ----------
     which : str, default="e1000"
-        Dataset identifier.
+        Dataset identifier, not case-sensitive.
 
         Options are:
 
-        - ``"e1000"``: the Empirical1000 dataset of 1000 empirical time series (Fulcher,
+        - ``"e1000"`` (or ``"Empirical1000"``): the Empirical1000 dataset of 1000 empirical time series (Fulcher,
           figshare, doi:10.6084/m9.figshare.5436136.v11). It is not bundled with pyhctsa: the first
           call downloads it (33 MB) into the user cache directory (``~/.cache/pyhctsa``; set
           ``PYHCTSA_DATA_DIR`` to use another directory) and verifies its SHA-256 digest.
-        - ``"1000x1000"``: the 1000×1000 collection of 1000 synthetic time series, each 1000
+        - ``"1000x1000"`` (or ``"S1000"``): the 1000×1000 collection of 1000 synthetic time series, each 1000
           samples long, simulated from 133 generating mechanisms: noise and linear processes,
           maps, chaotic flows, oscillators, point processes and others (Fulcher, figshare,
           doi:10.6084/m9.figshare.34013331.v1). Downloaded on the first call (7.5 MB), cached
@@ -385,6 +412,8 @@ def get_dataset(which: str = "e1000") -> list:
 
     Raises
     ------
+    NotImplementedError
+        If ``which`` names no dataset.
     ConnectionError
         If ``"e1000"`` or ``"1000x1000"`` is not cached and cannot be downloaded.
     """
@@ -395,8 +424,10 @@ def get_dataset(which: str = "e1000") -> list:
         "sinusoid": "sinusoid",
         "noise": "gaussian noise",
     }
-    if which not in datasets:
-        raise NotImplementedError(f"Dataset '{which}' not found. Available options: {list(datasets.keys())}")
+    name = _canonical_dataset_name(which)
+    if name not in datasets:
+        raise NotImplementedError(f"Dataset '{which}' not found. {_accepted_dataset_names(datasets)}")
+    which = name
 
     logger.info(f"Loading {datasets[which]} dataset...")
     if which == "e1000":
@@ -477,8 +508,8 @@ def get_dataset_features(which: str = "e1000") -> Results:
     Parameters
     ----------
     which : str, default="e1000"
-        ``"e1000"`` (Empirical1000) or ``"1000x1000"`` (the 1000×1000 collection), as in
-        :func:`get_dataset`.
+        ``"e1000"`` (Empirical1000; or ``"Empirical1000"``) or ``"1000x1000"`` (the 1000×1000
+        collection; or ``"S1000"``), as in :func:`get_dataset`. Not case-sensitive.
 
     Returns
     -------
@@ -527,9 +558,11 @@ def get_dataset_features(which: str = "e1000") -> Results:
     (1000, 6406)
     >>> x = get_dataset("e1000")[0]             # the series of row 'ts_1'  # doctest: +SKIP
     """
-    if which not in _DATASET_FEATURES:
+    name = _canonical_dataset_name(which)
+    if name not in _DATASET_FEATURES:
         raise ValueError(f"No precomputed features for dataset '{which}'. "
-                         f"Available options: {list(_DATASET_FEATURES)}")
+                         f"{_accepted_dataset_names(_DATASET_FEATURES)}")
+    which = name
     record = _DATASET_FEATURES[which]
     if record["url"] is None:
         raise RuntimeError(
