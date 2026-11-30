@@ -18,7 +18,7 @@
   <br>
   <a href="https://doi.org/10.21105/joss.10581"><img src="https://joss.theoj.org/papers/10.21105/joss.10581/status.svg" alt="JOSS"></a>
   <a href="https://github.com/pyOpenSci/software-submission/issues/282"><img src="https://pyopensci.org/badges/peer-reviewed.svg" alt="pyOpenSci Peer-Reviewed"></a>
-  <a href="https://doi.org/10.5281/zenodo.18529934"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18529934-blue.svg" alt="Zenodo DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.24672350"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24672350-blue.svg" alt="Zenodo DOI"></a>
 </p>
 
 <p align="center">
