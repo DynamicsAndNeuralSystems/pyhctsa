@@ -34,12 +34,24 @@ Once a `FeatureCalculator` has been initialized, you can call the extract method
 (`doi:10.6084/m9.figshare.5436136.v11 <https://doi.org/10.6084/m9.figshare.5436136.v11>`_). It is not
 bundled with pyhctsa: the first call downloads it (33 MB) to ``~/.cache/pyhctsa`` (set the
 ``PYHCTSA_DATA_DIR`` environment variable to use another directory).
+Its name ``'e1000'`` has the alias ``'Empirical1000'``, and dataset names are not case-sensitive.
 
 ``get_dataset('1000x1000')`` returns the `1000×1000 collection <https://dynamicsandneuralsystems.github.io/1000x1000/>`_
 (`doi:10.6084/m9.figshare.34013331.v1 <https://doi.org/10.6084/m9.figshare.34013331.v1>`_): 1000 synthetic
 time series, each 1000 samples long, simulated from 133 generating mechanisms (noise and linear
 processes, maps, chaotic flows, oscillators, point processes and others). It is downloaded (7.5 MB)
 and cached in the same way.
+``'S1000'``, the collection's own short code, is an alias of ``'1000x1000'``.
+
+To use the full feature matrix of either dataset without computing it, :func:`~pyhctsa.utils.get_dataset_features` downloads the values that pyhctsa 2.0.0 computed with the default feature set (``get_dataset_features('e1000')`` or ``get_dataset_features('1000x1000')``, about 40 MB each).
+It returns the same ``(values, quality, errors, calc_time, meta)`` tuple as :func:`~pyhctsa.results.load_results`, and row ``ts_{i+1}`` holds the features of series ``i`` of :func:`~pyhctsa.utils.get_dataset`.
+
+.. important::
+
+   The figshare record of each dataset holds the same time series for everyone, but two separate feature matrices: one computed with **hctsa** (MATLAB; ``HCTSA_*.mat`` and ``hctsa_datamatrix.csv``, the 6392 features of hctsa v3.0.1) and one computed with **pyhctsa** (Python; ``pyhctsa_2.0.0_features_*.npz``, 6406 features).
+   They are not interchangeable: the feature sets differ in which features they contain, in their names and in some of their values.
+   :func:`~pyhctsa.utils.get_dataset_features` loads the pyhctsa matrix, the one that matches features you compute with pyhctsa.
+   The :doc:`hctsa function mappings </mappings/index>` page maps hctsa function names to their pyhctsa equivalents.
 
 Note that each time-series instances does not have to be the same length to compute a vector of features. The results of the extraction will be returned in a pandas dataframe of shape 
 N×F, where N is the number of time-series instances and F is the number of time-series features.
