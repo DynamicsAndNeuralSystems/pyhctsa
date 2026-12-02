@@ -41,7 +41,7 @@ set available in native Python.
 _pyhctsa_ has a sister package for multivariate time series, [_pyspi_](https://github.com/DynamicsAndNeuralSystems/pyspi), which computes hundreds of statistics of pairwise interactions (SPIs) between time series.
 The two share the highly comparative approach: a large library of interpretable methods, compared on data rather than chosen in advance.
 They also share a common design: method sets defined in YAML, and the same quality codes for values that are not appropriate for the input.
-Use _pyhctsa_ to characterise each time series, and _pyspi_ to characterise how pairs of them interact, as in [Bryant et al. (2024)](https://doi.org/10.1371/journal.pcbi.1012692).
+You can use _pyhctsa_ to characterise each time series, and _pyspi_ to characterise how pairs of them interact, as in [Bryant et al. (2024)](https://doi.org/10.1371/journal.pcbi.1012692).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/DynamicsAndNeuralSystems/pyhctsa/main/paper/pyhctsa_graphical_abstract.png" alt="Overview of the pyhctsa workflow" width="750"/>
