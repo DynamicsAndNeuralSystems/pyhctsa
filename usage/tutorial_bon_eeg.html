@@ -1,0 +1,1787 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="getting_started.html">
+      
+      
+        <link rel="next" href="advanced_usage.html">
+      
+      
+      <link rel="icon" href="">
+    
+    
+      
+        <title>✨ Tutorial: Bonn EEG - pyhctsa 2.0.0 documentation</title>
+      
+    
+    
+      
+        
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+        <link rel="stylesheet" type="text/css" href="../_static/sphinx_immaterial_theme.cf2c65c97ee1b6f01.min.css?v=0a68cab4" />
+        <link rel="stylesheet" type="text/css" href="../_static/termynal.css" />
+        <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+        <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
+        <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d69b33a3" />
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#Setup" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="pyhctsa 2.0.0 documentation" class="md-header__button md-logo" aria-label="pyhctsa 2.0.0 documentation" data-md-component="logo">
+      <img src="../_static/apps_113dp_FFFFFF.svg" alt="logo">
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            pyhctsa 2.0.0 documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ✨ Tutorial: Bonn EEG
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7M9 21v-1h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m3-17a5 5 0 0 0-5 5c0 2.05 1.23 3.81 3 4.58V16h4v-2.42c1.77-.77 3-2.53 3-4.58a5 5 0 0 0-5-5"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/DynamicsAndNeuralSystems/pyhctsa" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    pyhctsa
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="pyhctsa 2.0.0 documentation" class="md-nav__button md-logo" aria-label="pyhctsa 2.0.0 documentation" data-md-component="logo">
+      <img src="../_static/apps_113dp_FFFFFF.svg" alt="logo">
+    </a>
+    pyhctsa 2.0.0 documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/DynamicsAndNeuralSystems/pyhctsa" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    pyhctsa
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span title="/index.rst (reference label)"><span>Home</span></span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span title="/installation.rst (reference label)"><span>Installation</span></span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    <span title="/usage/index.rst (reference label)"><span>Usage Guide</span></span>
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            <span title="/usage/index.rst (reference label)"><span>Usage Guide</span></span>
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="getting_started.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span title="/usage/getting_started.rst (reference label)"><span>📘 Getting Started</span></span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    <span title="/usage/tutorial_bon_eeg.ipynb (reference label)"><span>✨ Tutorial:<wbr> Bonn EEG</span></span>
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="#" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span title="/usage/tutorial_bon_eeg.ipynb (reference label)"><span>✨ Tutorial:<wbr> Bonn EEG</span></span>
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary">
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#Setup" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span title="/usage/tutorial_bon_eeg.ipynb#setup (reference label)"><span>Setup</span></span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#⬇️-(1)-The-Bonn-EEG-dataset" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span title="/usage/tutorial_bon_eeg.ipynb#⬇️-(1)-the-bonn-eeg-dataset (reference label)"><span>⬇️ <wbr>(1) The Bonn EEG dataset</span></span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⬇️ (1) The Bonn EEG dataset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#Files-for-this-tutorial" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span title="/usage/tutorial_bon_eeg.ipynb#files-for-this-tutorial (reference label)"><span>Files for this tutorial</span></span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#🗳-(2)-Load-and-filter-the-recordings" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span title="/usage/tutorial_bon_eeg.ipynb#🗳-(2)-load-and-filter-the-recordings (reference label)"><span>🗳 <wbr>(2) Load and filter the recordings</span></span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#⚙️-(3)-Compute-features-with-pyhctsa" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span title="/usage/tutorial_bon_eeg.ipynb#⚙️-(3)-compute-features-with-pyhctsa (reference label)"><span>⚙️ <wbr>(3) Compute features with pyhctsa</span></span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#📂-(4)-The-full-feature-matrix" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span title="/usage/tutorial_bon_eeg.ipynb#📂-(4)-the-full-feature-matrix (reference label)"><span>📂 <wbr>(4) The full feature matrix</span></span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#🧹-(5)-Clean-the-feature-matrix" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span title="/usage/tutorial_bon_eeg.ipynb#🧹-(5)-clean-the-feature-matrix (reference label)"><span>🧹 <wbr>(5) Clean the feature matrix</span></span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#🖥-(6)-Visualisation" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span title="/usage/tutorial_bon_eeg.ipynb#🖥-(6)-visualisation (reference label)"><span>🖥 <wbr>(6) Visualisation</span></span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#🎯-(7)-Classification" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span title="/usage/tutorial_bon_eeg.ipynb#🎯-(7)-classification (reference label)"><span>🎯 <wbr>(7) Classification</span></span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="advanced_usage.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span title="/usage/advanced_usage.rst (reference label)"><span>📕 Advanced usage</span></span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sampling_rate.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span title="/usage/sampling_rate.rst (reference label)"><span>Sampling rate</span></span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="trends.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span title="/usage/trends.rst (reference label)"><span>Trends and drift</span></span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+  
+
+    
+      
+      
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../methods/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span title="/methods/index.rst (reference label)"><span>Time-<wbr>Series Analysis Methods</span></span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span title="/api.rst (reference label)"><span>API Reference</span></span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span title="/development/index.rst (reference label)"><span>Development</span></span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mappings/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span title="/mappings/index.rst (reference label)"><span>HCTSA function mappings</span></span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../authors.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span title="/authors.rst (reference label)"><span>Authors</span></span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acknowledgements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span title="/acknowledgements.rst (reference label)"><span>Acknowledgements and third-<wbr>party code</span></span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../license.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    <span title="/license.rst (reference label)"><span>License</span></span>
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary">
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#Setup" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span title="/usage/tutorial_bon_eeg.ipynb#setup (reference label)"><span>Setup</span></span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#⬇️-(1)-The-Bonn-EEG-dataset" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span title="/usage/tutorial_bon_eeg.ipynb#⬇️-(1)-the-bonn-eeg-dataset (reference label)"><span>⬇️ <wbr>(1) The Bonn EEG dataset</span></span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⬇️ (1) The Bonn EEG dataset">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#Files-for-this-tutorial" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span title="/usage/tutorial_bon_eeg.ipynb#files-for-this-tutorial (reference label)"><span>Files for this tutorial</span></span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#🗳-(2)-Load-and-filter-the-recordings" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span title="/usage/tutorial_bon_eeg.ipynb#🗳-(2)-load-and-filter-the-recordings (reference label)"><span>🗳 <wbr>(2) Load and filter the recordings</span></span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#⚙️-(3)-Compute-features-with-pyhctsa" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span title="/usage/tutorial_bon_eeg.ipynb#⚙️-(3)-compute-features-with-pyhctsa (reference label)"><span>⚙️ <wbr>(3) Compute features with pyhctsa</span></span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#📂-(4)-The-full-feature-matrix" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span title="/usage/tutorial_bon_eeg.ipynb#📂-(4)-the-full-feature-matrix (reference label)"><span>📂 <wbr>(4) The full feature matrix</span></span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#🧹-(5)-Clean-the-feature-matrix" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span title="/usage/tutorial_bon_eeg.ipynb#🧹-(5)-clean-the-feature-matrix (reference label)"><span>🧹 <wbr>(5) Clean the feature matrix</span></span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#🖥-(6)-Visualisation" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span title="/usage/tutorial_bon_eeg.ipynb#🖥-(6)-visualisation (reference label)"><span>🖥 <wbr>(6) Visualisation</span></span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#🎯-(7)-Classification" class="md-nav__link">
+    
+    <span class="md-ellipsis">
+      <span title="/usage/tutorial_bon_eeg.ipynb#🎯-(7)-classification (reference label)"><span>🎯 <wbr>(7) Classification</span></span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset" role="main">
+                
+                
+                  
+
+
+<h1 id="✨-Tutorial:-Bonn-EEG">✨ Tutorial: Bonn EEG<a class="headerlink" href="#✨-Tutorial:-Bonn-EEG" title="Link to this heading">¶</a></h1>
+<p>This tutorial walks through a pyhctsa analysis of the Bonn EEG dataset, from raw recordings to a classifier. You will:</p>
+<ol class="arabic simple">
+<li><p>download the raw EEG recordings and low-pass filter them,</p></li>
+<li><p>compute features for a few recordings with <code class="docutils literal notranslate"><span class="pre">FeatureCalculator</span></code>,</p></li>
+<li><p>load the full feature matrix (500 recordings × 6406 features), computed in advance with pyhctsa 2.0.0, or compute it yourself,</p></li>
+<li><p>drop the features that cannot be used for this dataset,</p></li>
+<li><p>look at the recordings in a two-dimensional projection of the feature space,</p></li>
+<li><p>classify the five types of recording with a linear support vector machine.</p></li>
+</ol>
+<p>Computing all 6406 features for all 500 recordings takes about 7.8 CPU-hours, so by default the notebook downloads the precomputed feature matrix (21 MB) instead. The rest of the notebook runs in a few minutes on a laptop.</p>
+<h2 id="Setup">Setup<a class="headerlink" href="#Setup" title="Link to this heading">¶</a></h2>
+<p>Besides pyhctsa, this tutorial uses matplotlib, seaborn and kagglehub:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span><code>pip install matplotlib seaborn kagglehub
+</code></pre></div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span><code>[1]:
+</code></pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">urllib.request</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">kagglehub</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.signal</span><span class="w"> </span><span class="kn">import</span> <span class="n">butter</span><span class="p">,</span> <span class="n">filtfilt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.decomposition</span><span class="w"> </span><span class="kn">import</span> <span class="n">PCA</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.manifold</span><span class="w"> </span><span class="kn">import</span> <span class="n">TSNE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">StratifiedKFold</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">MinMaxScaler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.svm</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearSVC</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyhctsa</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_results</span><span class="p">,</span> <span class="n">quality_summary</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyhctsa.calculator</span><span class="w"> </span><span class="kn">import</span> <span class="n">FeatureCalculator</span>
+
+<span class="c1"># print warnings as 'Category: message', without the temporary file name Jupyter gives each cell</span>
+<span class="n">warnings</span><span class="o">.</span><span class="n">formatwarning</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">message</span><span class="p">,</span> <span class="n">category</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">category</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">message</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+</code></pre></div>
+</div>
+</div>
+<h2 id="⬇️-(1)-The-Bonn-EEG-dataset">⬇️ (1) The Bonn EEG dataset<a class="headerlink" href="#⬇️-(1)-The-Bonn-EEG-dataset" title="Link to this heading">¶</a></h2>
+<p>The Bonn EEG dataset (<a class="reference external" href="https://doi.org/10.1103/PhysRevE.64.061907">Andrzejak et al., 2001</a>) contains 500 single-channel EEG segments, 100 in each of five sets, A to E. Each segment is 23.6 s long, sampled at 173.61 Hz (4097 samples). We use the copy on Kaggle, <a class="reference external" href="https://www.kaggle.com/datasets/quands/eeg-dataset">quands/eeg-dataset</a>, which keeps each set in its own folder:</p>
+<table class="docutils data align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Set</p></th>
+<th class="head"><p>Folder</p></th>
+<th class="head"><p>Label</p></th>
+<th class="head"><p>Recordings</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A</p></td>
+<td><p>Z</p></td>
+<td><p>eyesOpen</p></td>
+<td><p>healthy volunteers, eyes open (scalp EEG)</p></td>
+</tr>
+<tr class="row-odd"><td><p>B</p></td>
+<td><p>O</p></td>
+<td><p>eyesClosed</p></td>
+<td><p>healthy volunteers, eyes closed (scalp EEG)</p></td>
+</tr>
+<tr class="row-even"><td><p>C</p></td>
+<td><p>N</p></td>
+<td><p>hippocampus</p></td>
+<td><p>epilepsy patients between seizures, hippocampal formation of the opposite hemisphere (intracranial)</p></td>
+</tr>
+<tr class="row-odd"><td><p>D</p></td>
+<td><p>F</p></td>
+<td><p>epileptogenic</p></td>
+<td><p>epilepsy patients between seizures, epileptogenic zone (intracranial)</p></td>
+</tr>
+<tr class="row-even"><td><p>E</p></td>
+<td><p>S</p></td>
+<td><p>seizure</p></td>
+<td><p>epilepsy patients during seizures (intracranial)</p></td>
+</tr>
+</tbody>
+</table>
+<h3 id="Files-for-this-tutorial">Files for this tutorial<a class="headerlink" href="#Files-for-this-tutorial" title="Link to this heading">¶</a></h3>
+<p>Two files accompany this tutorial on figshare (<a class="reference external" href="https://doi.org/10.6084/m9.figshare.35152588.v1">doi:10.6084/m9.figshare.35152588.v1</a>):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bonn_eeg_labels.csv</span></code> has one row per recording, <code class="docutils literal notranslate"><span class="pre">ts_1</span></code> to <code class="docutils literal notranslate"><span class="pre">ts_500</span></code>, with its set, folder, label and file name. Its order is the row order of the feature matrix.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bonn_eeg_pyhctsa_2.0.0.npz</span></code> holds the full feature matrix computed with pyhctsa 2.0.0, saved with <code class="docutils literal notranslate"><span class="pre">FeatureCalculator.save</span></code>.</p></li>
+</ul>
+<p>They are downloaded once into a cache directory, <code class="docutils literal notranslate"><span class="pre">~/.cache/pyhctsa/bonn_eeg</span></code> (or <code class="docutils literal notranslate"><span class="pre">bonn_eeg</span></code> inside <code class="docutils literal notranslate"><span class="pre">$PYHCTSA_DATA_DIR</span></code>, if that environment variable is set), and each is checked against the size and SHA-256 digest below.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span><code>[2]:
+</code></pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="c1"># ---- Data files for this tutorial (figshare, doi:10.6084/m9.figshare.35152588.v1) ----</span>
+<span class="n">LABELS_URL</span> <span class="o">=</span> <span class="s2">"https://ndownloader.figshare.com/files/72020404"</span>
+<span class="n">LABELS_FILE</span> <span class="o">=</span> <span class="s2">"bonn_eeg_labels.csv"</span>
+<span class="n">LABELS_SIZE</span> <span class="o">=</span> <span class="mi">16_829</span>  <span class="c1"># bytes</span>
+<span class="n">LABELS_SHA256</span> <span class="o">=</span> <span class="s2">"cae4a443b5d0be521b49db1c72a3286b69aba6c3169c8312b607104b58148477"</span>
+
+<span class="n">FEATURES_URL</span> <span class="o">=</span> <span class="s2">"https://ndownloader.figshare.com/files/72020407"</span>
+<span class="n">FEATURES_FILE</span> <span class="o">=</span> <span class="s2">"bonn_eeg_pyhctsa_2.0.0.npz"</span>
+<span class="n">FEATURES_SIZE</span> <span class="o">=</span> <span class="mi">20_838_716</span>  <span class="c1"># bytes</span>
+<span class="n">FEATURES_SHA256</span> <span class="o">=</span> <span class="s2">"16cae224be220c282b893aa0b60e9721a0809bb18ab140d90c3f72fee1f869e2"</span>
+
+<span class="n">CACHE_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"PYHCTSA_DATA_DIR"</span><span class="p">,</span> <span class="s2">"~/.cache/pyhctsa"</span><span class="p">))</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"bonn_eeg"</span>
+</code></pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span><code>[3]:
+</code></pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">sha256_of</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">()</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="nb">iter</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="mi">20</span><span class="p">),</span> <span class="sa">b</span><span class="s2">""</span><span class="p">):</span>
+            <span class="n">h</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">block</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">h</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fetch_verified</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">sha256</span><span class="p">):</span>
+    <span class="c1"># Return the path of a verified copy of `filename` in CACHE_DIR, downloading it from `url` if needed.</span>
+    <span class="n">dest</span> <span class="o">=</span> <span class="n">CACHE_DIR</span> <span class="o">/</span> <span class="n">filename</span>
+    <span class="k">if</span> <span class="n">dest</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">and</span> <span class="n">dest</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span> <span class="o">==</span> <span class="n">size</span> <span class="ow">and</span> <span class="n">sha256_of</span><span class="p">(</span><span class="n">dest</span><span class="p">)</span> <span class="o">==</span> <span class="n">sha256</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">: verified copy found in the cache"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">dest</span>
+    <span class="n">CACHE_DIR</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">tmp</span> <span class="o">=</span> <span class="n">dest</span><span class="o">.</span><span class="n">with_name</span><span class="p">(</span><span class="n">filename</span> <span class="o">+</span> <span class="s2">".part"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">: downloading (</span><span class="si">{</span><span class="n">size</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e6</span><span class="si">:</span><span class="s2">.2g</span><span class="si">}</span><span class="s2"> MB)"</span><span class="p">)</span>
+    <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlretrieve</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">tmp</span><span class="p">)</span>
+    <span class="n">got_size</span><span class="p">,</span> <span class="n">got_sha256</span> <span class="o">=</span> <span class="n">tmp</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span><span class="p">,</span> <span class="n">sha256_of</span><span class="p">(</span><span class="n">tmp</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">got_size</span> <span class="o">!=</span> <span class="n">size</span> <span class="ow">or</span> <span class="n">got_sha256</span> <span class="o">!=</span> <span class="n">sha256</span><span class="p">:</span>
+        <span class="n">tmp</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span>
+        <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2"> downloaded from </span><span class="si">{</span><span class="n">url</span><span class="si">}</span><span class="s2"> is not the expected file: size </span><span class="si">{</span><span class="n">got_size</span><span class="si">}</span><span class="s2"> bytes "</span>
+                      <span class="sa">f</span><span class="s2">"(expected </span><span class="si">{</span><span class="n">size</span><span class="si">}</span><span class="s2">), SHA-256 </span><span class="si">{</span><span class="n">got_sha256</span><span class="si">}</span><span class="s2"> (expected </span><span class="si">{</span><span class="n">sha256</span><span class="si">}</span><span class="s2">)."</span><span class="p">)</span>
+    <span class="n">tmp</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">dest</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">: downloaded and verified"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">dest</span>
+</code></pre></div>
+</div>
+</div>
+<h2 id="🗳-(2)-Load-and-filter-the-recordings">🗳 (2) Load and filter the recordings<a class="headerlink" href="#🗳-(2)-Load-and-filter-the-recordings" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">kagglehub</span></code> downloads the raw recordings (one text file per recording) on its first call and reuses its copy afterwards:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span><code>[4]:
+</code></pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">dataset_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">kagglehub</span><span class="o">.</span><span class="n">dataset_download</span><span class="p">(</span><span class="s2">"quands/eeg-dataset"</span><span class="p">))</span> <span class="o">/</span> <span class="s2">"Dataset"</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">dataset_dir</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()))</span>
+</code></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[&#39;F&#39;, &#39;N&#39;, &#39;O&#39;, &#39;S&#39;, &#39;Z&#39;]
+</pre></div></div>
+</div>
+<p>The labels file names each recording (<code class="docutils literal notranslate"><span class="pre">instance</span></code>) and gives its set, folder, label and file. We load the recordings in its order, which is the row order of the precomputed feature matrix. Listing the folders with <code class="docutils literal notranslate"><span class="pre">os.listdir</span></code> would not give a reliable order: the order it returns depends on the file system, and differs between macOS and Linux, for example.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span><code>[5]:
+</code></pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">labels</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">fetch_verified</span><span class="p">(</span><span class="n">LABELS_URL</span><span class="p">,</span> <span class="n">LABELS_FILE</span><span class="p">,</span> <span class="n">LABELS_SIZE</span><span class="p">,</span> <span class="n">LABELS_SHA256</span><span class="p">))</span>
+<span class="n">labels</span>
+</code></pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+bonn_eeg_labels.csv: downloading (0.017 MB)
+bonn_eeg_labels.csv: downloaded and verified
+</pre></div></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span><code>[5]:
+</code></pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>instance</th>
+      <th>bonn_set</th>
+      <th>folder</th>
+      <th>label</th>
+      <th>file</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>ts_1</td>
+      <td>C</td>
+      <td>N</td>
+      <td>hippocampus</td>
+      <td>N/N005.TXT</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>ts_2</td>
+      <td>C</td>
+      <td>N</td>
+      <td>hippocampus</td>
+      <td>N/N011.TXT</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>ts_3</td>
+      <td>C</td>
+      <td>N</td>
+      <td>hippocampus</td>
+      <td>N/N039.TXT</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>ts_4</td>
+      <td>C</td>
+      <td>N</td>
+      <td>hippocampus</td>
+      <td>N/N038.TXT</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>ts_5</td>
+      <td>C</td>
+      <td>N</td>
+      <td>hippocampus</td>
+      <td>N/N010.TXT</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>495</th>
+      <td>ts_496</td>
+      <td>B</td>
+      <td>O</td>
+      <td>eyesClosed</td>
+      <td>O/O049.txt</td>
+    </tr>
+    <tr>
+      <th>496</th>
+      <td>ts_497</td>
+      <td>B</td>
+      <td>O</td>
+      <td>eyesClosed</td>
+      <td>O/O100.txt</td>
+    </tr>
+    <tr>
+      <th>497</th>
+      <td>ts_498</td>
+      <td>B</td>
+      <td>O</td>
+      <td>eyesClosed</td>
+      <td>O/O048.txt</td>
+    </tr>
+    <tr>
+      <th>498</th>
+      <td>ts_499</td>
+      <td>B</td>
+      <td>O</td>
+      <td>eyesClosed</td>
+      <td>O/O060.txt</td>
+    </tr>
+    <tr>
+      <th>499</th>
+      <td>ts_500</td>
+      <td>B</td>
+      <td>O</td>
+      <td>eyesClosed</td>
+      <td>O/O074.txt</td>
+    </tr>
+  </tbody>
+</table>
+<p>500 rows × 5 columns</p>
+</div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span><code>[6]:
+</code></pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">labels</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"bonn_set"</span><span class="p">,</span> <span class="s2">"folder"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">])</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span><code>[6]:
+</code></pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+bonn_set  folder  label
+A         Z       eyesOpen         100
+B         O       eyesClosed       100
+C         N       hippocampus      100
+D         F       epileptogenic    100
+E         S       seizure          100
+dtype: int64
+</pre></div></div>
+</div>
+<p>Each recording is low-pass filtered at 40 Hz with a 4th-order Butterworth filter. <code class="docutils literal notranslate"><span class="pre">filtfilt</span></code> applies the filter forwards and then backwards, so that it does not shift the signal in time.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span><code>[7]:
+</code></pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">fs</span> <span class="o">=</span> <span class="mf">173.61</span>  <span class="c1"># sampling rate (Hz)</span>
+<span class="n">b</span><span class="p">,</span> <span class="n">a</span> <span class="o">=</span> <span class="n">butter</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mf">40.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">fs</span><span class="p">),</span> <span class="n">btype</span><span class="o">=</span><span class="s2">"lowpass"</span><span class="p">)</span>  <span class="c1"># 4th-order Butterworth low-pass filter, 40 Hz cutoff</span>
+
+<span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">filtfilt</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">loadtxt</span><span class="p">(</span><span class="n">dataset_dir</span> <span class="o">/</span> <span class="n">f</span><span class="p">))</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">labels</span><span class="p">[</span><span class="s2">"file"</span><span class="p">]])</span>  <span class="c1"># one recording per row</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">labels</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="n">classes</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">labels</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="s2">"bonn_set"</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"bonn_set"</span><span class="p">)[</span><span class="s2">"label"</span><span class="p">])</span>  <span class="c1"># sets A to E</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">classes</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+(500, 4097) [&#39;eyesOpen&#39;, &#39;eyesClosed&#39;, &#39;hippocampus&#39;, &#39;epileptogenic&#39;, &#39;seizure&#39;]
+</pre></div></div>
+</div>
+<p>The first recording of each set:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span><code>[8]:
+</code></pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">palette</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">classes</span><span class="p">,</span> <span class="n">sns</span><span class="o">.</span><span class="n">color_palette</span><span class="p">(</span><span class="s2">"colorblind"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">classes</span><span class="p">))))</span>
+<span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">/</span> <span class="n">fs</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">classes</span><span class="p">),</span> <span class="mi">1</span><span class="p">,</span> <span class="n">sharex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">9</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axs</span><span class="p">,</span> <span class="n">classes</span><span class="p">):</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">y</span> <span class="o">==</span> <span class="n">c</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">X</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">palette</span><span class="p">[</span><span class="n">c</span><span class="p">],</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">labels</span><span class="p">[</span><span class="s1">'instance'</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">labels</span><span class="p">[</span><span class="s1">'file'</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"µV"</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"time (s)"</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">t</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/usage_tutorial_bon_eeg_15_0.png" src="../_images/usage_tutorial_bon_eeg_15_0.png" />
+</div>
+</div>
+<h2 id="⚙️-(3)-Compute-features-with-pyhctsa">⚙️ (3) Compute features with pyhctsa<a class="headerlink" href="#⚙️-(3)-Compute-features-with-pyhctsa" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">FeatureCalculator()</span></code> sets up the default feature set: 1091 feature functions, which together return 6406 features. <code class="docutils literal notranslate"><span class="pre">extract</span></code> takes one series, or several as the rows of a 2-D array (or as a list), and <code class="docutils literal notranslate"><span class="pre">labels</span></code> names the rows of the result. Here we compute all features for the first recording of sets A, C and E. Each takes about 40 s on one CPU core.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span><code>[9]:
+</code></pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">calc</span> <span class="o">=</span> <span class="n">FeatureCalculator</span><span class="p">()</span>
+<span class="n">demo_rows</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">y</span> <span class="o">==</span> <span class="n">c</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"eyesOpen"</span><span class="p">,</span> <span class="s2">"hippocampus"</span><span class="p">,</span> <span class="s2">"seizure"</span><span class="p">]]</span>
+<span class="n">demo</span> <span class="o">=</span> <span class="n">calc</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">demo_rows</span><span class="p">],</span> <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">[</span><span class="s2">"instance"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">demo_rows</span><span class="p">])</span>
+<span class="n">demo</span>
+</code></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span><code>[9]:
+</code></pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>hrv_classic.pnnrel025</th>
+      <th>hrv_classic.pnnrel05</th>
+      <th>hrv_classic.pnnrel1</th>
+      <th>hrv_classic.pnnrel2</th>
+      <th>hrv_classic.pnnrel3</th>
+      <th>hrv_classic.lfhf</th>
+      <th>hrv_classic.vlf</th>
+      <th>hrv_classic.lf</th>
+      <th>hrv_classic.hf</th>
+      <th>hrv_classic.tri</th>
+      <th>...</th>
+      <th>l1pwc_sweep_lambda_0_005_095.rmserrsu01</th>
+      <th>l1pwc_sweep_lambda_0_005_095.nsegsu005</th>
+      <th>l1pwc_sweep_lambda_0_005_095.nsegsu001</th>
+      <th>l1pwc_sweep_lambda_0_005_095.corrsegerr</th>
+      <th>l1pwc_sweep_lambda_0_005_095.bestrmserrpseg</th>
+      <th>l1pwc_sweep_lambda_0_005_095.bestlambda</th>
+      <th>wavelet_var_chg_db3_2</th>
+      <th>wavelet_var_chg_db3_3</th>
+      <th>wavelet_var_chg_sym2_2</th>
+      <th>wavelet_var_chg_sym2_3</th>
+    </tr>
+    <tr>
+      <th>instance</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>ts_101</th>
+      <td>0.813965</td>
+      <td>0.626709</td>
+      <td>0.321533</td>
+      <td>0.035889</td>
+      <td>0.001709</td>
+      <td>0.620085</td>
+      <td>17.386202</td>
+      <td>18.212949</td>
+      <td>29.371691</td>
+      <td>3.821828</td>
+      <td>...</td>
+      <td>0.20</td>
+      <td>0.15</td>
+      <td>0.30</td>
+      <td>0.981768</td>
+      <td>0.001060</td>
+      <td>0.35</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <th>ts_1</th>
+      <td>0.806396</td>
+      <td>0.616211</td>
+      <td>0.326660</td>
+      <td>0.047852</td>
+      <td>0.004639</td>
+      <td>1.438589</td>
+      <td>16.373641</td>
+      <td>38.574764</td>
+      <td>26.814297</td>
+      <td>3.030325</td>
+      <td>...</td>
+      <td>0.25</td>
+      <td>0.15</td>
+      <td>0.35</td>
+      <td>0.945679</td>
+      <td>0.003645</td>
+      <td>0.65</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>1.0</td>
+    </tr>
+    <tr>
+      <th>ts_201</th>
+      <td>0.798828</td>
+      <td>0.667236</td>
+      <td>0.395996</td>
+      <td>0.087646</td>
+      <td>0.005859</td>
+      <td>0.017189</td>
+      <td>0.237623</td>
+      <td>1.397613</td>
+      <td>81.307337</td>
+      <td>5.179520</td>
+      <td>...</td>
+      <td>0.35</td>
+      <td>0.40</td>
+      <td>0.55</td>
+      <td>0.996966</td>
+      <td>0.000281</td>
+      <td>0.05</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+    </tr>
+  </tbody>
+</table>
+<p>3 rows × 6406 columns</p>
+</div></div>
+</div>
+<p>Every value is a float: a finite number, or NaN where a feature could not be computed. For each value, <code class="docutils literal notranslate"><span class="pre">calc.quality</span></code> records whether it is good or why it is NaN (see <code class="docutils literal notranslate"><span class="pre">pyhctsa.quality</span></code>), and <code class="docutils literal notranslate"><span class="pre">calc.calc_time</span></code> records how long each feature function took:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span><code>[10]:
+</code></pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">quality_summary</span><span class="p">(</span><span class="n">calc</span><span class="o">.</span><span class="n">quality</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"computation time per recording (s):"</span><span class="p">,</span> <span class="n">calc</span><span class="o">.</span><span class="n">calc_time</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+</code></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;good&#39;: 18992, &#39;NaN&#39;: 226}
+computation time per recording (s): {&#39;ts_101&#39;: 37.6, &#39;ts_1&#39;: 39.4, &#39;ts_201&#39;: 35.3}
+</pre></div></div>
+</div>
+<h2 id="📂-(4)-The-full-feature-matrix">📂 (4) The full feature matrix<a class="headerlink" href="#📂-(4)-The-full-feature-matrix" title="Link to this heading">¶</a></h2>
+<p>Computing all features for all 500 recordings takes about 7.8 CPU-hours (about 50 s per recording), or 17 minutes on 32 cores with <code class="docutils literal notranslate"><span class="pre">LocalDistributor</span></code>. By default, this tutorial instead loads the same feature matrix, computed in advance with pyhctsa 2.0.0 from the filtered recordings in the order of <code class="docutils literal notranslate"><span class="pre">bonn_eeg_labels.csv</span></code>.</p>
+<p>To compute it yourself, set <code class="docutils literal notranslate"><span class="pre">COMPUTE_ALL_FEATURES</span> <span class="pre">=</span> <span class="pre">True</span></code> below. <code class="docutils literal notranslate"><span class="pre">LocalDistributor()</span></code> then runs one worker per CPU core, and the result is saved to <code class="docutils literal notranslate"><span class="pre">bonn_eeg_features.npz</span></code> in the working directory (read it back with <code class="docutils literal notranslate"><span class="pre">load_results</span></code>).</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span><code>[11]:
+</code></pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">COMPUTE_ALL_FEATURES</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># True: compute all features for all 500 recordings here (about 7.8 CPU-hours)</span>
+
+<span class="k">if</span> <span class="n">COMPUTE_ALL_FEATURES</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">pyhctsa.distribute</span><span class="w"> </span><span class="kn">import</span> <span class="n">LocalDistributor</span>
+    <span class="n">dist</span> <span class="o">=</span> <span class="n">LocalDistributor</span><span class="p">()</span>  <span class="c1"># one worker per CPU core</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">calc</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">[</span><span class="s2">"instance"</span><span class="p">],</span> <span class="n">distributor</span><span class="o">=</span><span class="n">dist</span><span class="p">)</span>
+    <span class="n">dist</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+    <span class="n">calc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"bonn_eeg_features.npz"</span><span class="p">,</span> <span class="n">values</span><span class="p">)</span>
+    <span class="n">quality</span> <span class="o">=</span> <span class="n">calc</span><span class="o">.</span><span class="n">quality</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="n">load_results</span><span class="p">(</span><span class="n">fetch_verified</span><span class="p">(</span><span class="n">FEATURES_URL</span><span class="p">,</span> <span class="n">FEATURES_FILE</span><span class="p">,</span> <span class="n">FEATURES_SIZE</span><span class="p">,</span> <span class="n">FEATURES_SHA256</span><span class="p">))</span>
+    <span class="n">values</span><span class="p">,</span> <span class="n">quality</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">quality</span>
+    <span class="nb">print</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">results</span><span class="o">.</span><span class="n">meta</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"pyhctsa_version"</span><span class="p">,</span> <span class="s2">"config_name"</span><span class="p">,</span> <span class="s2">"n_feature_functions"</span><span class="p">,</span> <span class="s2">"n_features"</span><span class="p">]})</span>
+
+<span class="k">assert</span> <span class="nb">list</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">index</span><span class="p">)</span> <span class="o">==</span> <span class="nb">list</span><span class="p">(</span><span class="n">labels</span><span class="p">[</span><span class="s2">"instance"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">quality_summary</span><span class="p">(</span><span class="n">quality</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()))</span>
+</code></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+bonn_eeg_pyhctsa_2.0.0.npz: downloading (21 MB)
+bonn_eeg_pyhctsa_2.0.0.npz: downloaded and verified
+{&#39;pyhctsa_version&#39;: &#39;2.0.0&#39;, &#39;config_name&#39;: &#39;feature_config.yaml&#39;, &#39;n_feature_functions&#39;: 1091, &#39;n_features&#39;: 6406}
+(500, 6406)
+{&#39;good&#39;: 3162409, &#39;NaN&#39;: 40591}
+</pre></div></div>
+</div>
+<p>The precomputed file also records the SHA-256 digest of the raw recordings it was computed from, taken over their file names and contents in the order of the labels file. Checking it confirms that our recordings, in our order, match the rows of the feature matrix:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span><code>[12]:
+</code></pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="ow">not</span> <span class="n">COMPUTE_ALL_FEATURES</span><span class="p">:</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">labels</span><span class="p">[</span><span class="s2">"file"</span><span class="p">]:</span>
+        <span class="n">h</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
+        <span class="n">h</span><span class="o">.</span><span class="n">update</span><span class="p">((</span><span class="n">dataset_dir</span> <span class="o">/</span> <span class="n">f</span><span class="p">)</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">())</span>
+    <span class="k">assert</span> <span class="n">h</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span> <span class="o">==</span> <span class="n">results</span><span class="o">.</span><span class="n">meta</span><span class="p">[</span><span class="s2">"data_sha256"</span><span class="p">],</span> <span class="s2">"the raw recordings do not match the precomputed features"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"The raw recordings match the precomputed feature matrix."</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+The raw recordings match the precomputed feature matrix.
+</pre></div></div>
+</div>
+<p>The three recordings computed above are rows of this matrix too. Almost all of their values agree with the precomputed ones to a relative tolerance of 1e-6. The others come from a few feature functions whose results are sensitive to floating-point rounding, which can differ between computers (the precomputed matrix was computed on a Linux server, and the outputs shown here on a Mac). Most of these differences are tiny; the largest are for features that simulate chaotic dynamics
+(<code class="docutils literal notranslate"><span class="pre">force_potential_dblwell_*</span></code>).</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span><code>[13]:
+</code></pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">live</span><span class="p">,</span> <span class="n">stored</span> <span class="o">=</span> <span class="n">demo</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">values</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">demo</span><span class="o">.</span><span class="n">index</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="n">agree</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">live</span><span class="p">,</span> <span class="n">stored</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">equal_nan</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">agree</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2"> of the </span><span class="si">{</span><span class="n">agree</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2"> values agree"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">({</span><span class="n">c</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">demo</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="o">~</span><span class="n">agree</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)]}))</span>
+</code></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+99.69% of the 19218 values agree
+[&#39;embed_pca_1_10&#39;, &#39;force_potential_dblwell_1_0p2_0p1&#39;, &#39;force_potential_dblwell_3_0p01_0p1&#39;, &#39;gp_hyperparameters_covSEiso_covNoise_200_first&#39;, &#39;preproc_compare_poly1_raw&#39;, &#39;preproc_compare_resample_2_1_raw&#39;, &#39;state_space_n4sid_2&#39;]
+</pre></div></div>
+</div>
+<h2 id="🧹-(5)-Clean-the-feature-matrix">🧹 (5) Clean the feature matrix<a class="headerlink" href="#🧹-(5)-Clean-the-feature-matrix" title="Link to this heading">¶</a></h2>
+<p>Some features cannot be computed for every recording (they have NaN values, and <code class="docutils literal notranslate"><span class="pre">quality</span></code> says why), and some take the same value for every recording. Neither kind is useful to the classifier, so we drop both:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span><code>[14]:
+</code></pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">nan_cols</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="n">values</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)]</span>
+<span class="n">features</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">nan_cols</span><span class="p">)</span>
+<span class="n">constant_cols</span> <span class="o">=</span> <span class="n">features</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="n">features</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span>
+<span class="n">features</span> <span class="o">=</span> <span class="n">features</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">constant_cols</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> features: dropped </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">nan_cols</span><span class="p">)</span><span class="si">}</span><span class="s2"> with NaN values and </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">constant_cols</span><span class="p">)</span><span class="si">}</span><span class="s2"> constant ones, "</span>
+      <span class="sa">f</span><span class="s2">"leaving </span><span class="si">{</span><span class="n">features</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+6406 features: dropped 212 with NaN values and 88 constant ones, leaving 6106
+</pre></div></div>
+</div>
+<h2 id="🖥-(6)-Visualisation">🖥 (6) Visualisation<a class="headerlink" href="#🖥-(6)-Visualisation" title="Link to this heading">¶</a></h2>
+<p>To see how the features separate the five types of recording, we rescale each feature to the range [0, 1] and project the recordings into two dimensions, with principal component analysis (PCA, linear) and with t-SNE (nonlinear):</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span><code>[15]:
+</code></pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">features_scaled</span> <span class="o">=</span> <span class="n">MinMaxScaler</span><span class="p">()</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">features</span><span class="p">)</span>
+<span class="n">pca</span> <span class="o">=</span> <span class="n">PCA</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">features_scaled</span><span class="p">)</span>
+<span class="n">pc</span> <span class="o">=</span> <span class="n">pca</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">features_scaled</span><span class="p">)</span>
+<span class="n">tsne</span> <span class="o">=</span> <span class="n">TSNE</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">perplexity</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">features_scaled</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">scatterplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">pc</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">y</span><span class="o">=</span><span class="n">pc</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">hue</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">hue_order</span><span class="o">=</span><span class="n">classes</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="n">palette</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">f</span><span class="s2">"PC1 (</span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pca</span><span class="o">.</span><span class="n">explained_variance_ratio_</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">% of variance)"</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">f</span><span class="s2">"PC2 (</span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pca</span><span class="o">.</span><span class="n">explained_variance_ratio_</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">% of variance)"</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"PCA"</span><span class="p">)</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">scatterplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">tsne</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">y</span><span class="o">=</span><span class="n">tsne</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">hue</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">hue_order</span><span class="o">=</span><span class="n">classes</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="n">palette</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+                <span class="n">ax</span><span class="o">=</span><span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">legend</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"t-SNE 1"</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"t-SNE 2"</span><span class="p">)</span>
+<span class="n">axs</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"t-SNE"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/usage_tutorial_bon_eeg_29_0.png" src="../_images/usage_tutorial_bon_eeg_29_0.png" />
+</div>
+</div>
+<h2 id="🎯-(7)-Classification">🎯 (7) Classification<a class="headerlink" href="#🎯-(7)-Classification" title="Link to this heading">¶</a></h2>
+<p>Finally, we classify the 500 recordings into the five sets with a linear support vector machine (<code class="docutils literal notranslate"><span class="pre">LinearSVC</span></code>), using stratified 10-fold cross-validation. In each fold, the min-max scaling is fitted to the training recordings only, so nothing about the test recordings is used in training. Each test fold holds 10 recordings from each set, so accuracy here equals balanced accuracy.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span><code>[16]:
+</code></pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">Xf</span> <span class="o">=</span> <span class="n">features</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="n">skf</span> <span class="o">=</span> <span class="n">StratifiedKFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">fold_accuracy</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">predicted</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty_like</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">train</span><span class="p">,</span> <span class="n">test</span> <span class="ow">in</span> <span class="n">skf</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">Xf</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="n">scaler</span> <span class="o">=</span> <span class="n">MinMaxScaler</span><span class="p">()</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">Xf</span><span class="p">[</span><span class="n">train</span><span class="p">])</span>
+    <span class="n">svm</span> <span class="o">=</span> <span class="n">LinearSVC</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">10_000</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">scaler</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">Xf</span><span class="p">[</span><span class="n">train</span><span class="p">]),</span> <span class="n">y</span><span class="p">[</span><span class="n">train</span><span class="p">])</span>
+    <span class="n">predicted</span><span class="p">[</span><span class="n">test</span><span class="p">]</span> <span class="o">=</span> <span class="n">svm</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">scaler</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">Xf</span><span class="p">[</span><span class="n">test</span><span class="p">]))</span>
+    <span class="n">fold_accuracy</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">predicted</span><span class="p">[</span><span class="n">test</span><span class="p">]</span> <span class="o">==</span> <span class="n">y</span><span class="p">[</span><span class="n">test</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"accuracy in each fold:"</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">acc</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">acc</span> <span class="ow">in</span> <span class="n">fold_accuracy</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"mean accuracy (5 classes, 10 folds): </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">fold_accuracy</span><span class="p">)</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%"</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+accuracy in each fold: 0.98, 0.96, 0.98, 0.94, 0.96, 0.88, 0.98, 0.94, 0.98, 0.94
+mean accuracy (5 classes, 10 folds): 95.4%
+</pre></div></div>
+</div>
+<p>The predictions for the test recordings of all ten folds show which sets are confused with each other (rows: true set; columns: predicted set):</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span><code>[17]:
+</code></pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><code><span class="n">pd</span><span class="o">.</span><span class="n">crosstab</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"true"</span><span class="p">),</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">predicted</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"predicted"</span><span class="p">))</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">classes</span><span class="p">,</span> <span class="n">classes</span><span class="p">]</span>
+</code></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span><code>[17]:
+</code></pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>predicted</th>
+      <th>eyesOpen</th>
+      <th>eyesClosed</th>
+      <th>hippocampus</th>
+      <th>epileptogenic</th>
+      <th>seizure</th>
+    </tr>
+    <tr>
+      <th>true</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>eyesOpen</th>
+      <td>99</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>eyesClosed</th>
+      <td>5</td>
+      <td>94</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>hippocampus</th>
+      <td>1</td>
+      <td>0</td>
+      <td>94</td>
+      <td>5</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>epileptogenic</th>
+      <td>1</td>
+      <td>0</td>
+      <td>8</td>
+      <td>91</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>seizure</th>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>99</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  
+  
+  <div class="md-footer-meta md-typeset">
+    
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-footer-copyright__highlight">
+        &#169; Copyright 2026, Joshua B. Moore.
+        
+    </div>
+  
+    Created using
+    <a href="https://www.sphinx-doc.org/" target="_blank" rel="noopener">Sphinx</a>
+    9.0.4.
+     and
+    <a href="https://github.com/jbms/sphinx-immaterial/" target="_blank" rel="noopener">Sphinx-Immaterial</a>
+  
+</div>
+      
+    </div>
+    
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.expand", "navigation.sections", "navigation.top", "header.autohide"], "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+      
+        <script src="../_static/sphinx_immaterial_theme.ce3f826234c1e494c.min.js?v=6917d573"></script>
+        <script defer="defer" src="../_static/termynal.js"></script>
+        <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+        <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+        <script id="MathJax-script" src="../_static/mathjax/tex-mml-chtml.js"></script>
+        <script async="async" data-goatcounter="https://pyhctsa.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    
+  </body>
+</html>
