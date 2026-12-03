@@ -31,17 +31,11 @@
 
 ---
 
-The **PY**thon toolkit for **H**ighly **C**omparative **T**ime-**S**eries **A**nalysis (_pyhctsa_) is a living library of
-time-series analysis methods.
-It computes **over 6300 interpretable time-series features** (6406 in the default feature set: 6166 from the operations of `hctsa` plus 240 pyhctsa-only features) from a single univariate
-series — spanning distributional shape, autocorrelation, entropy and information theory, scaling, stationarity,
-nonlinear dynamics, spectral and wavelet properties, model fits, and more — making it the most comprehensive feature
-set available in native Python.
+The **PY**thon toolkit for **H**ighly **C**omparative **T**ime-**S**eries **A**nalysis (_pyhctsa_) is a living library of time-series analysis methods.
+It computes **over 6300 interpretable features** of a univariate time series (6406 in the default set, 240 of them new to _pyhctsa_), spanning distributional shape, autocorrelation, entropy, scaling, stationarity, nonlinear dynamics, spectral properties, model fits and more.
+It is the most comprehensive time-series feature set available in native Python.
 
-_pyhctsa_ has a sister package for multivariate time series, [_pyspi_](https://github.com/DynamicsAndNeuralSystems/pyspi), which computes hundreds of statistics of pairwise interactions (SPIs) between time series.
-The two share the highly comparative approach: a large library of interpretable methods, compared on data rather than chosen in advance.
-They also share a common design: method sets defined in YAML, and the same quality codes for values that are not appropriate for the input.
-You can use _pyhctsa_ to characterise each time series, and _pyspi_ to characterise how pairs of them interact, as in [Bryant et al. (2024)](https://doi.org/10.1371/journal.pcbi.1012692).
+For interactions between time series, see the sister package [_pyspi_](https://github.com/DynamicsAndNeuralSystems/pyspi), which shares the same design (see [Bryant et al. (2024)](https://doi.org/10.1371/journal.pcbi.1012692) for the two used together).
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/DynamicsAndNeuralSystems/pyhctsa/main/paper/pyhctsa_graphical_abstract.png" alt="Overview of the pyhctsa workflow" width="750"/>
@@ -49,72 +43,34 @@ You can use _pyhctsa_ to characterise each time series, and _pyspi_ to character
 
 ## Installation
 
-_pyhctsa_ requires Python 3.10 or newer:
-
 ```bash
 pip install pyhctsa
 ```
 
-This gives all 6406 features of the default feature set on Python 3.10 to 3.13.
-Two dependencies are used by only a few features.
-If either cannot be imported, the calculator skips those features and warns, naming the package to install, instead of failing:
-
-- `ripser`, for the 8 persistent-homology features (`persistent_homology`), is installed with pyhctsa.
-  It publishes wheels for Python 3.10 to 3.14 on Linux, macOS and Windows (x64), so no compiler is needed.
-  If your environment lacks it (after `pip install --no-deps`, for example), add it with `pip install ripser`.
-- `hmmlearn`, for the 34 hidden-Markov-model features (`hmm_fit`, `hmm_compare_n_states`), is installed with pyhctsa on Python 3.10 to 3.13.
-  It does not yet publish wheels for Python 3.14, so there pyhctsa gives 6372 features.
-  To get the other 34, install it yourself (`pip install "pyhctsa[hmm]"`), which builds it from source and needs a C++ compiler.
-
-Each is installed only where it is known to publish a wheel, so that a failed build of either can never stop pyhctsa from installing.
-On other platforms (a Python version newer than those listed, or Windows on ARM) neither is installed, and the warning gives the command to add it.
-
-pyhctsa publishes no wheel for Intel Macs (macOS x86_64), so pip builds it from source there, which needs the Xcode Command Line Tools.
-On Intel Macs, use Python 3.10 to 3.13: `numba`, a required dependency, no longer publishes Intel Mac wheels and has none for Python 3.14.
-
-We strongly recommend installing into a fresh virtual environment to prevent dependency clashes:
-
-```bash
-conda create -n pyhctsa python=3.12 -y && conda activate pyhctsa && pip install pyhctsa
-```
+_pyhctsa_ needs Python 3.10 or newer, and we recommend installing it into a fresh virtual environment.
+A few features use optional dependencies (`ripser`, `hmmlearn`), which are installed wherever they publish wheels.
+Where one is missing (e.g., `hmmlearn` on Python 3.14), _pyhctsa_ skips those features and warns you, naming the command to add it.
+See the [installation guide](https://dynamicsandneuralsystems.github.io/pyhctsa/installation.html) for platform details, including Intel Macs.
 
 ## Quickstart
-
-Instantiate a `FeatureCalculator` and call `extract` on your data:
 
 ```python
 from pyhctsa.calculator import FeatureCalculator
 from pyhctsa.utils import get_dataset
 
 calc = FeatureCalculator()          # the default feature set
-
-e1000 = get_dataset()               # Empirical1000 dataset (downloaded once, 33 MB)
-data = e1000[0]                     # a list, array, or pandas Series
-
-res = calc.extract(data)            # pandas DataFrame, one row per series
+e1000 = get_dataset()               # Empirical1000: 1000 empirical time series (33 MB, downloaded once)
+res = calc.extract(e1000[:10])      # pandas DataFrame: 10 series x 6406 features
 ```
 
-`extract` accepts either a single time series or a list of series, which do **not** need to be the same length:
-
-```python
-res = calc.extract(e1000[:10], verbose=True)
-print(res.shape)                    # (10, F) -> N series x F features
-```
-
-Results are returned as a `pandas.DataFrame` of shape *N* × *F*, where *N* is the number of time-series
-instances and *F* is the number of time-series features.
-
-For Empirical1000 and the 1000×1000 collection you can skip the computation: `get_dataset_features('e1000')` (or `'1000x1000'`; the aliases `'Empirical1000'` and `'S1000'` also work) downloads the full feature matrix that pyhctsa 2.0.0 computed with the default feature set.
-These are pyhctsa features (6406), not the hctsa (MATLAB) feature matrices in the same figshare records, which are a different feature set.
+`extract` takes a single series or a list of series (lists, arrays or pandas Series), which can differ in length.
+Precomputed features for Empirical1000 and the 1000×1000 collection can be downloaded with `get_dataset_features`.
 
 ## Next steps
 
-- [Getting started](https://dynamicsandneuralsystems.github.io/pyhctsa/usage/getting_started.html): computing features, calling individual operations, and
-  parallel computing with `LocalDistributor`.
-- [Advanced usage](https://dynamicsandneuralsystems.github.io/pyhctsa/usage/advanced_usage.html): custom feature sets from your own `.yaml` configuration,
-  and feature filtering.
-- [Sampling rate](https://dynamicsandneuralsystems.github.io/pyhctsa/usage/sampling_rate.html): why the sampling rate matters, and how to check
-  and set one rate for a whole dataset (`sampling_report`, `resample_dataset`) before extraction.
+- [Getting started](https://dynamicsandneuralsystems.github.io/pyhctsa/usage/getting_started.html): computing features, the example datasets and their precomputed features, individual operations, and parallel computing.
+- [Advanced usage](https://dynamicsandneuralsystems.github.io/pyhctsa/usage/advanced_usage.html): custom feature sets and feature filtering.
+- [Sampling rate](https://dynamicsandneuralsystems.github.io/pyhctsa/usage/sampling_rate.html) and [trends](https://dynamicsandneuralsystems.github.io/pyhctsa/usage/trends.html): checking your data before extraction.
 - [Method list](https://dynamicsandneuralsystems.github.io/pyhctsa/methods/index.html) and [API reference](https://dynamicsandneuralsystems.github.io/pyhctsa/api.html): every operation and its outputs.
 - [Tutorials](https://github.com/DynamicsAndNeuralSystems/pyhctsa/tree/main/tutorials): step-by-step notebooks.
 
@@ -125,13 +81,7 @@ If you use _pyhctsa_ in your work, please cite the accompanying JOSS paper:
 > Moore, J. B., & Fulcher, B. D. (2026). _pyhctsa_: A Python package for highly comparative time-series analysis.
 > _Journal of Open Source Software_, 11(123), 10581. https://doi.org/10.21105/joss.10581
 
-Please also cite the papers that introduced highly comparative time-series analysis and _hctsa_:
-
-> Fulcher, B. D., & Jones, N. S. (2017). _hctsa_: A computational framework for automated time-series phenotyping using massive feature extraction.
-> _Cell Systems_, 5(5), 527–531.e3. https://doi.org/10.1016/j.cels.2017.10.001
-
-> Fulcher, B. D., Little, M. A., & Jones, N. S. (2013). Highly comparative time-series analysis: the empirical structure of time series and their methods.
-> _Journal of the Royal Society Interface_, 10(83), 20130048. https://doi.org/10.1098/rsif.2013.0048
+Please also cite the papers that introduced highly comparative time-series analysis and _hctsa_: [Fulcher & Jones (2017), _Cell Systems_](https://doi.org/10.1016/j.cels.2017.10.001) and [Fulcher, Little & Jones (2013), _J. R. Soc. Interface_](https://doi.org/10.1098/rsif.2013.0048).
 
 <details>
 <summary>BibTeX</summary>
@@ -175,19 +125,13 @@ Please also cite the papers that introduced highly comparative time-series analy
 
 Machine-readable metadata is provided in [`CITATION.cff`](https://github.com/DynamicsAndNeuralSystems/pyhctsa/blob/main/CITATION.cff).
 
-## Licenses
+## License
 
-_pyhctsa_ is licensed under the [GNU General Public License v3.0 or later](https://github.com/DynamicsAndNeuralSystems/pyhctsa/blob/main/LICENSE). It is a Python implementation of
-the feature library of [_hctsa_](https://github.com/benfulcher/hctsa). Some features use third-party code, bundled in
-[`pyhctsa/toolboxes/`](https://github.com/DynamicsAndNeuralSystems/pyhctsa/tree/main/pyhctsa/toolboxes) under its own GPL-compatible license (full texts in
-[`THIRD_PARTY_LICENSES.md`](https://github.com/DynamicsAndNeuralSystems/pyhctsa/blob/main/THIRD_PARTY_LICENSES.md)); others are clean-room re-implementations of published methods.
-Full credits are on the [Acknowledgements](https://dynamicsandneuralsystems.github.io/pyhctsa/acknowledgements.html) page of the documentation.
+_pyhctsa_ is licensed under the [GNU General Public License v3.0 or later](https://github.com/DynamicsAndNeuralSystems/pyhctsa/blob/main/LICENSE).
+Some features use bundled third-party code under GPL-compatible licenses ([`THIRD_PARTY_LICENSES.md`](https://github.com/DynamicsAndNeuralSystems/pyhctsa/blob/main/THIRD_PARTY_LICENSES.md)); full credits are on the [Acknowledgements](https://dynamicsandneuralsystems.github.io/pyhctsa/acknowledgements.html) page.
 
-## Notes
+## About version 2
 
-- **Version 2 and this repository's history.** _pyhctsa_ 2.0 (November 2026) lives in a re-created repository with a fresh history.
-  Every function that depended on MATLAB code was re-implemented clean-room from published methods, and bundled third-party code is GPL-compatible (see [Licenses](#licenses)).
-  Earlier releases (1.x) have been yanked; please upgrade.
-- **AI use.** Much of _pyhctsa_ 2.0, including the clean-room re-implementations, tests and documentation, was written with AI coding assistants (Anthropic's Claude) under the direction of the maintainers.
-  Not every contribution has been reviewed line by line by a human.
-  Instead, each has been verified against the outputs of existing implementations (e.g., _hctsa_) where appropriate, or else by appropriately formulated direct tests of behavior.
+_pyhctsa_ 2.0 (November 2026) lives in a re-created repository with a fresh history, and the 1.x releases have been yanked.
+Much of it was written with AI coding assistants (Anthropic's Claude) under the maintainers' direction, and verified against existing implementations or by direct tests rather than line-by-line human review.
+See [About version 2](https://dynamicsandneuralsystems.github.io/pyhctsa/index.html#about-version-2) for details.

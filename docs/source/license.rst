@@ -723,7 +723,7 @@ complexity, block-entropy and prediction-error measures (Kaspar & Schuster 1987;
 (Theiler et al. 1992; Kaplan & Glass 1995), nsAMDF (Ozkurt et al. 2020), RPDE and close returns (Little et al.
 2007), the TSTOOL fractal-dimension error function (van de Water & Schram 1988) and approximate entropy (Pincus
 1991). These contain no code from the original software; the original authors are credited in
-``THIRD_PARTY_LICENSES.md`` and the README, and the clean-room provenance logs are published in ``docs/provenance/``.
+``THIRD_PARTY_LICENSES.md`` and on the Acknowledgements page, and the clean-room provenance logs are published in ``docs/provenance/``.
 
 Dependencies used through their public interfaces include `hmmlearn <https://github.com/hmmlearn/hmmlearn>`_
 (BSD-3-Clause; Gaussian hidden Markov models, replacing Z. Ghahramani's HMM code used in *hctsa*) and

@@ -44,6 +44,11 @@
 The **PY**\ thon toolkit for **H**\ ighly **C**\ omparative **T**\ ime-**S**\ eries **A**\ nalysis (``pyhctsa``) is a living library of time-series analysis methods.
 With over 6300 time-series features derived from interpretable theory, ``pyhctsa`` is the most comprehensive feature set in native Python.
 
+``pyhctsa`` has a sister package for multivariate time series, `pyspi <https://github.com/DynamicsAndNeuralSystems/pyspi>`_, which computes hundreds of statistics of pairwise interactions (SPIs) between time series.
+The two share the highly comparative approach: a large library of interpretable methods, compared on data rather than chosen in advance.
+They also share a common design: method sets defined in YAML, and the same quality codes for values that are not appropriate for the input.
+You can use ``pyhctsa`` to characterise each time series, and ``pyspi`` to characterise how pairs of them interact, as in `Bryant et al. (2024) <https://doi.org/10.1371/journal.pcbi.1012692>`_.
+
 
 Installation
 ------------
@@ -138,6 +143,28 @@ Or in BibTeX (version-agnostic):
          author = {Moore, Joshua B. and Fulcher, Ben D.}, 
          title = {pyhctsa: A Python package for highly comparative time-series analysis}, 
          journal = {Journal of Open Source Software}}
+
+Please also cite the papers that introduced highly comparative time-series analysis and *hctsa*:
+
+   Fulcher, B. D., & Jones, N. S. (2017). hctsa: A computational framework for automated time-series phenotyping using massive feature extraction.
+   Cell Systems, 5(5), 527–531.e3, https://doi.org/10.1016/j.cels.2017.10.001
+
+   Fulcher, B. D., Little, M. A., & Jones, N. S. (2013). Highly comparative time-series analysis: the empirical structure of time series and their methods.
+   Journal of the Royal Society Interface, 10(83), 20130048, https://doi.org/10.1098/rsif.2013.0048
+
+BibTeX for all three is in the `README <https://github.com/DynamicsAndNeuralSystems/pyhctsa#citation>`_, and machine-readable metadata in `CITATION.cff <https://github.com/DynamicsAndNeuralSystems/pyhctsa/blob/main/CITATION.cff>`_.
+
+About version 2
+---------------
+**This repository's history.**
+``pyhctsa`` 2.0 (November 2026) lives in a re-created repository with a fresh history.
+Every function that depended on MATLAB code was re-implemented clean-room from published methods, and bundled third-party code is GPL-compatible (see :doc:`acknowledgements`).
+Earlier releases (1.x) have been yanked; please upgrade.
+
+**AI use.**
+Much of ``pyhctsa`` 2.0, including the clean-room re-implementations, tests and documentation, was written with AI coding assistants (Anthropic's Claude) under the direction of the maintainers.
+Not every contribution has been reviewed line by line by a human.
+Instead, each has been verified against the outputs of existing implementations (e.g., *hctsa*) where appropriate, or else by appropriately formulated direct tests of behavior.
 
 News and updates
 ----------------
