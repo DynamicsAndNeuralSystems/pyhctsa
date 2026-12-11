@@ -2481,6 +2481,17 @@ nonlinearity:
       - {max_n: 'full', zscore: True}
     ordered_args: ['max_n']
 
+  local_divergence:   # the spread over the attractor of each point's finite-time neighbor divergence (the largest_lyap curve kept per point)
+    base_name: local_divergence
+    dependencies:
+    configs:
+      # pairs followed for two autocorrelation times, and for a fixed 10 samples. the quantiles and
+      # frac_saturate track mean closely (rank correlation above 0.9 over Empirical1000)
+      - {horizon: [['ac1e', 2]], zscore: True, exclude: ['median', 'q10', 'q90', 'frac_saturate']}
+      - {horizon: 10, zscore: True, exclude: ['median', 'q10', 'q90', 'frac_saturate']}
+    ordered_args: ['horizon']
+    variant_of: largest_lyap
+
   persistent_homology:
     base_name: persistent_homology
     dependencies:

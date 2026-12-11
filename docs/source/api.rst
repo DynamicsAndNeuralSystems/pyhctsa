@@ -332,6 +332,7 @@ Nonlinearity
    pyhctsa.operations.nonlinearity.fractal_dimensions
    pyhctsa.operations.nonlinearity.gp_corr_sum
    pyhctsa.operations.nonlinearity.largest_lyap
+   pyhctsa.operations.nonlinearity.local_divergence
    pyhctsa.operations.nonlinearity.lyap_spec
    pyhctsa.operations.nonlinearity.persistent_homology
    pyhctsa.operations.nonlinearity.rqa
