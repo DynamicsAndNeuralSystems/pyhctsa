@@ -32,7 +32,7 @@
 ---
 
 The **PY**thon toolkit for **H**ighly **C**omparative **T**ime-**S**eries **A**nalysis (_pyhctsa_) is a living library of time-series analysis methods.
-It computes **over 6300 interpretable features** of a univariate time series (6426 in the default set, 260 of them new to _pyhctsa_), spanning distributional shape, autocorrelation, entropy, scaling, stationarity, nonlinear dynamics, spectral properties, model fits and more.
+It computes **over 6300 interpretable features** of a univariate time series (6406 in the default set, 240 of them new to _pyhctsa_), spanning distributional shape, autocorrelation, entropy, scaling, stationarity, nonlinear dynamics, spectral properties, model fits and more.
 It is the most comprehensive time-series feature set available in native Python.
 
 For interactions between time series, see the sister package [_pyspi_](https://github.com/DynamicsAndNeuralSystems/pyspi), which shares the same design (see [Bryant et al. (2024)](https://doi.org/10.1371/journal.pcbi.1012692) for the two used together).
@@ -60,7 +60,7 @@ from pyhctsa.utils import get_dataset
 
 calc = FeatureCalculator()          # the default feature set
 e1000 = get_dataset()               # Empirical1000: 1000 empirical time series (33 MB, downloaded once)
-res = calc.extract(e1000[:10])      # pandas DataFrame: 10 series x 6426 features
+res = calc.extract(e1000[:10])      # pandas DataFrame: 10 series x 6406 features
 ```
 
 `extract` takes a single series or a list of series (lists, arrays or pandas Series), which can differ in length.

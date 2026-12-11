@@ -17,7 +17,7 @@ We strongly recommend installing into a fresh virtual environment to prevent dep
 
    > conda create -n pyhctsa python=3.12 -y && conda activate pyhctsa && pip install pyhctsa
 
-This gives all 6426 features of the default feature set on Python 3.10 to 3.13.
+This gives all 6406 features of the default feature set on Python 3.10 to 3.13.
 Two dependencies are used by only a few features.
 If either cannot be imported, the calculator skips those features and warns, naming the package to
 install, instead of failing.

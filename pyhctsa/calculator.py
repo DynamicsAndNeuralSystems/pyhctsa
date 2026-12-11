@@ -4,6 +4,7 @@ import hashlib
 import importlib
 import inspect
 import math
+import os
 import re
 import time
 from functools import partial, wraps
@@ -626,6 +627,11 @@ def _check_parameters(where: str, op_func: Callable, params: dict) -> None:
                              f"{_did_you_mean(key, names + ['zscore', 'abs', 'preprocess', 'select', 'exclude'])}")
 
 
+# The configurations shipped with pyhctsa, which FeatureCalculator also takes by name: the default feature
+# set, and the candidate features not yet in it (see candidates.yaml)
+_PACKAGED_CONFIGS = {'default': 'feature_config.yaml', 'candidates': 'candidates.yaml'}
+
+
 class FeatureCalculator:
     """
     A configuration-driven feature extraction calculator for time series data.
@@ -640,8 +646,10 @@ class FeatureCalculator:
     Parameters
     ----------
     config_path: str or None, optional
-        Path to the YAML configuration file. If None, uses the default 'feature_config.yaml'
-        configuration file in the package configurations directory.
+        Path to the YAML configuration file, or the name of a packaged configuration:
+        ``'default'`` (the default feature set, ``feature_config.yaml``) or ``'candidates'``
+        (``candidates.yaml``: operations not yet in the default set, see the contributing
+        guide). If None, uses the default feature set.
     
     Notes
     -----
@@ -693,12 +701,14 @@ class FeatureCalculator:
         Parameters
         ----------
         config_path : str or None, optional
-            Path to the YAML configuration file. If None, uses the default configuration.
+            Path to the YAML configuration file, or ``'default'`` or ``'candidates'`` for a
+            packaged configuration. If None, uses the default configuration.
         """
-        # set the default config path
         if config_path is None:
-            ROOT_DIR = Path(__file__).resolve().parent
-            config_path = ROOT_DIR / "configurations" / "feature_config.yaml"
+            config_path = 'default'
+        if isinstance(config_path, str) and config_path in _PACKAGED_CONFIGS \
+                and not os.path.exists(config_path):  # a packaged configuration, by name
+            config_path = Path(__file__).resolve().parent / "configurations" / _PACKAGED_CONFIGS[config_path]
         self.config_path = config_path
         with open(config_path, encoding='utf-8') as f:
             text = f.read()

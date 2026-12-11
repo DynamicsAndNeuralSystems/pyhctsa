@@ -1,0 +1,29 @@
+# pyhctsa candidate features: operations that are implemented, tested and documented but not yet part
+# of the default feature set (feature_config.yaml).
+#
+# The default set changes only at a minor release (features added) or a major release (features
+# removed, renamed or redefined), so that a feature matrix computed with one release can be compared
+# with another. New operations therefore land here first. They ship with every release and can be
+# computed on their own, for example to add columns to a precomputed feature matrix:
+#
+#     FeatureCalculator(config_path='candidates').extract(series)
+#
+# At a minor release, candidates that are informative (not redundant with the default set), reliable
+# and fast enough are moved, with their exclude lists, into feature_config.yaml, and the precomputed
+# dataset features are recomputed. See the contributing guide.
+#
+# The format and conventions are those of feature_config.yaml (see its header). A candidate's labels
+# must not collide with those of the default set, and an entry with no hctsa counterpart names the
+# default-set entry it builds on with variant_of.
+
+nonlinearity:
+  local_divergence:   # the spread over the attractor of each point's finite-time neighbor divergence (the largest_lyap curve kept per point)
+    base_name: local_divergence
+    dependencies:
+    configs:
+      # pairs followed for two autocorrelation times, and for a fixed 10 samples. the quantiles and
+      # frac_saturate track mean closely (rank correlation above 0.9 over Empirical1000)
+      - {horizon: [['ac1e', 2]], zscore: True, exclude: ['median', 'q10', 'q90', 'frac_saturate']}
+      - {horizon: 10, zscore: True, exclude: ['median', 'q10', 'q90', 'frac_saturate']}
+    ordered_args: ['horizon']
+    variant_of: largest_lyap

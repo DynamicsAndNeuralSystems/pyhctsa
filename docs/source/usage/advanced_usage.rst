@@ -148,6 +148,22 @@ Once a YAML configuration has been created (i.e., as a `.yaml` file), it can be 
     calc = FeatureCalculator(config_path='<path_to_custom_yaml>.yaml')
     calc.extract(data)
 
+Two configurations ship with `pyhctsa` and can be named instead of given as a path.
+``'default'`` is the default feature set (``feature_config.yaml``), which changes only at a minor or major release, so that feature matrices computed with different releases can be compared.
+``'candidates'`` (``candidates.yaml``) holds new features that are implemented and tested but not yet in the default set.
+Their labels never collide with the default set's, so they can be computed on their own and appended as extra columns, for example to the precomputed features of :func:`~pyhctsa.utils.get_dataset_features`:
+
+.. code-block:: python
+
+    import pandas as pd
+    from pyhctsa.calculator import FeatureCalculator
+    from pyhctsa.utils import get_dataset, get_dataset_features
+
+    data = get_dataset('e1000')
+    extra = FeatureCalculator(config_path='candidates').extract(data)
+    extra.index = [f'ts_{i + 1}' for i in range(len(data))]
+    features = pd.concat([get_dataset_features('e1000').values, extra], axis=1)
+
 ☰ (2) Feature filtering
 -----------------------
 When constructing custom feature subsets, users may wish to control which time-series features are returned by an operation.
