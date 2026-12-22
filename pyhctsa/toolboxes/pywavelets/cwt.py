@@ -5,7 +5,8 @@ A cut-down version of ``pywt.cwt`` from PyWavelets, adapted to handle complex-ty
 Derived from PyWavelets (https://github.com/PyWavelets/pywt), ``pywt/_cwt.py``, which is distributed
 under the MIT licence, reproduced below. Modified for pyhctsa: only the direct convolution method on
 1-D input is kept, the pseudo-frequencies are not computed, complex-type casting is handled
-differently, and the difference of the convolution is taken over the retained window only.
+differently, the series is extended symmetrically beyond its ends instead of with zeros, and the
+difference of the convolution is taken over the retained window only.
 
 Reference: G. R. Lee, R. Gommers, F. Wasilewski, K. Wohlfahrt and A. O'Leary, "PyWavelets: A Python
 package for wavelet analysis", Journal of Open Source Software 4(36), 1237 (2019).
@@ -66,8 +67,15 @@ def _custom_cwt(data, scales, wavelet, *, precision=12):
         Continuous wavelet transform of the input signal for the given scales
         and wavelet, shape ``(len(scales), len(data))``.
 
-    Note
-    ----
+    Notes
+    -----
+    A coefficient closer to an end of the series than half the width of the wavelet at its scale
+    needs values beyond that end. The series is extended there by symmetric reflection, repeating
+    the end value (``... x2 x1 | x1 x2 ... xN | xN xN-1 ...``), and is reflected again as often as
+    needed where the wavelet is wider than the series. The extended series has no step at the ends,
+    wherever they lie relative to zero, so adding a constant to ``data`` does not change the
+    coefficients (to within rounding) and a constant series has coefficients of exactly zero.
+
     This is a cut-down version of `pywt.cwt` from the PyWavelets package,
     adapted to handle complex-type casting. It keeps only the direct
     convolution method on 1-D input, and does not compute the pseudo-
@@ -94,6 +102,11 @@ def _custom_cwt(data, scales, wavelet, *, precision=12):
     if is_complex:
         int_psi = np.conj(int_psi)
 
+    # The coefficients of a constant are zero, so subtracting one changes only the rounding error, which
+    # would otherwise grow with the offset of the series (and be all that is left of a constant series)
+    if n > 0:
+        data = data - data[0]
+
     # convert int_psi, x to the same precision as the data
     dt_psi = dt_cplx if int_psi.dtype.kind == 'c' else dt
     int_psi = np.asarray(int_psi, dtype=dt_psi)
@@ -113,13 +126,14 @@ def _custom_cwt(data, scales, wavelet, *, precision=12):
         m = int_psi_scale.size
         if m < 2:
             raise ValueError(f"Selected scale of {scale} too small.")
-        conv = np.convolve(data, int_psi_scale)
 
-        # np.diff() of the full convolution followed by a symmetric trim to
-        # len(data); differencing only the retained window gives the same values
-        # and avoids materialising the full-length temporary.
-        start = (m - 2) // 2
-        coef = -np.sqrt(scale) * (conv[start + 1:start + 1 + n] - conv[start:start + n])
+        # The wavelet is centered on each sample: the differenced convolution at a sample uses
+        # `before` samples before it and `after` samples after it. Only the n + 1 values of the
+        # convolution that the n differences need are computed.
+        after = m // 2
+        before = m - after
+        extended = np.pad(data, (before, after), mode='symmetric')
+        coef = -np.sqrt(scale) * np.diff(np.convolve(extended, int_psi_scale, mode='valid'))
         out[i, :] = coef.real if out.dtype.kind != 'c' else coef
 
     return out

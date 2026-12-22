@@ -2,6 +2,7 @@
 
 The expected values were generated from the main checkout (commit 0fa9013, before the refactor), so this
 test checks that the refactor left every pinned output unchanged (rtol 1e-12).
+The wavelet.cwt values are later ones: its series is now extended symmetrically beyond its ends.
 """
 import numpy as np
 import pytest
@@ -141,12 +142,12 @@ _EXPECTED = {
     ('spectral', 'spectral_time_freq', 'ar1', 'se_std'): 0.12806716866708387,
     ('spectral', 'spectral_time_freq', 'sine', 'se_mean'): 0.5072185077451921,
     ('spectral', 'spectral_time_freq', 'sine', 'se_std'): 0.07941899776972719,
-    ('wavelet', 'cwt', 'wn', 'SC_h'): -0.7431444342858313,
-    ('wavelet', 'cwt', 'wn', 'dd_SC_h'): 5.631226632000506,
-    ('wavelet', 'cwt', 'ar1', 'SC_h'): -0.8730600311601187,
-    ('wavelet', 'cwt', 'ar1', 'dd_SC_h'): 5.486907924229928,
-    ('wavelet', 'cwt', 'sine', 'SC_h'): -0.686906427888653,
-    ('wavelet', 'cwt', 'sine', 'dd_SC_h'): 5.463399608084321,
+    ('wavelet', 'cwt', 'wn', 'SC_h'): -0.7389718160094372,
+    ('wavelet', 'cwt', 'wn', 'dd_SC_h'): 5.6331431660866675,
+    ('wavelet', 'cwt', 'ar1', 'SC_h'): -0.8729237752203165,
+    ('wavelet', 'cwt', 'ar1', 'dd_SC_h'): 5.484828605680621,
+    ('wavelet', 'cwt', 'sine', 'SC_h'): -0.6934957032976321,
+    ('wavelet', 'cwt', 'sine', 'dd_SC_h'): 5.466703744131015,
     ('wavelet', 'wpd_best_tree', 'wn', 'entropy'): 2.9743846310738706,
     ('wavelet', 'wpd_best_tree', 'ar1', 'entropy'): 2.1894176517888306,
     ('wavelet', 'wpd_best_tree', 'sine', 'entropy'): 1.8267676433237336,

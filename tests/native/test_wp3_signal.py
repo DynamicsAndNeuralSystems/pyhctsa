@@ -257,14 +257,11 @@ def test_cwt_morlet_power_peaks_at_the_scale_of_a_sinusoid():
     freqs = pywt.scale2frequency('morl', scales)
     best = scales[np.argmax(np.mean(coefs[:, 200:-200] ** 2, axis=1))]
     assert abs(freqs[best - 1] - f) < 0.005
-    # and the operation uses the same transform: stats depend only on |c| except meanC
+    # and the operation uses the same transform: all of its statistics depend only on |c|
     out = wl.cwt(y, 'morl')
     out_neg = wl.cwt(-y, 'morl')
     for key in out:
-        if key == 'meanC':
-            assert out_neg[key] == pytest.approx(-out[key], abs=1e-12)
-        else:
-            assert out_neg[key] == pytest.approx(out[key], rel=1e-9, abs=1e-12)
+        assert out_neg[key] == pytest.approx(out[key], rel=1e-9, abs=1e-12)
 
 
 def test_cwt_discrete_wavelet_runs_and_is_sign_symmetric():
@@ -272,7 +269,6 @@ def test_cwt_discrete_wavelet_runs_and_is_sign_symmetric():
     for name in ('db3', 'sym2'):
         a, b = wl.cwt(y, name), wl.cwt(-y, name)
         assert a['meanabsC'] == pytest.approx(b['meanabsC'], rel=1e-12)
-        assert a['meanC'] == pytest.approx(-b['meanC'], abs=1e-12)
         assert a['pover99'] == pytest.approx(b['pover99'], rel=1e-9)
     assert not hasattr(wl, '_flip')
 

@@ -263,6 +263,11 @@ def cwt(y: ArrayLike, w_name: str = 'db3', max_scale: int = 32) -> dict:
 
     Notes
     -----
+    Coefficients near the ends of the series need values beyond it (at scale ``a``, within about
+    ``2.5*a`` samples of an end for 'db3' and ``4*a`` for 'morl'). The series is extended there by
+    symmetric reflection, as for the discrete wavelet transforms in this module. All outputs are
+    therefore independent of a constant added to the series (to within rounding).
+
     The scaled power is relative to the mean power, ``SC = S / mean(S)`` with
     ``S = |coeffs|**2`` (so the mean of SC is 1, independent of the number of
     coefficients). ``pover99``, ``pover98``, ``pover95``, ``pover90`` and ``pover80`` are the
@@ -289,8 +294,8 @@ def cwt(y: ArrayLike, w_name: str = 'db3', max_scale: int = 32) -> dict:
     # 1) Coefficients, coeffs
     abs_coeffs = np.abs(coeffs)
     out = {}
-    out['meanC'] = np.mean(coeffs)
-
+    # (the mean of the coefficients is not an output: a wavelet integrates to zero, so only samples near
+    # the ends of the series contribute to it)
     out['meanabsC'] = np.mean(abs_coeffs)
     out['medianabsC'] = np.median(abs_coeffs)
     out['maxabsC'] = np.max(abs_coeffs)

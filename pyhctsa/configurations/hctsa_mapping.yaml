@@ -325,6 +325,7 @@ wavelet:
     legacy_name: WL_DetailCoeffs
   cwt:
     legacy_name: WL_cwt
+    note: 'meanC is not computed: a wavelet integrates to zero, so it depends only on the samples near the ends of the series'
   dwt_coeff:
     legacy_name: WL_DWTCoeff
   scal_2_freq:
