@@ -4,7 +4,6 @@ import re
 import numpy as np
 from ..utils import _sample_var
 from numpy.typing import ArrayLike
-from scipy.signal import lfilter, resample_poly
 from scipy.stats import boxcox
 import logging
 logger = logging.getLogger('pyhctsa')
@@ -16,7 +15,8 @@ from ..operations.nonlinearity import zero_one_test
 from ..operations.stationarity import sliding_window
 from ..toolboxes.Tisean_3_0_1.ports import _nrlazy
 from ..robust import _rank_map_gaussian, bf_fit_sinusoids
-from ..utils import (_even_split_points, _is_roundoff, _piecewise_poly_residual, dict_output, _sample_std, _zscore, z_score)
+from ..utils import (_even_split_points, _is_roundoff, _piecewise_poly_residual, _resample_poly, dict_output, _sample_std, _zscore,
+                     z_score)
 
 def _med_filt_1d(x: ArrayLike, k: int) -> ArrayLike:
     """Running median of window length ``k``, with the end values repeated beyond the ends.
@@ -52,6 +52,19 @@ def _med_filt_1d(x: ArrayLike, k: int) -> ArrayLike:
     hi = k - 1 - lo
     xp = np.concatenate([np.full(lo, x[0]), x, np.full(hi, x[-1])])
     return np.median(np.lib.stride_tricks.sliding_window_view(xp, k), axis=1)
+
+def _running_mean(x: ArrayLike, n: int) -> np.ndarray:
+    """Means of the ``N - n + 1`` complete windows of ``n`` consecutive samples (none if ``n > N``).
+
+    Windows that would extend beyond the series are left out rather than completed with assumed
+    values (zeros, or a repeated end value), or averaged over fewer samples: either would give the
+    first ``n - 1`` values a different level or spread from the rest.
+    """
+    x = np.asarray(x, dtype=float)
+    if n > len(x):
+        return np.zeros(0)
+    return np.convolve(x, np.ones(n) / n, mode='valid')
+
 
 def _norm_diff(proc: float, orig: float) -> float:
     """Normalized difference (proc - orig) / (proc + orig) of two positive numbers.
@@ -162,8 +175,13 @@ def _transform(y: np.ndarray, kind: str, *params: int) -> np.ndarray:
     - ``'spline', npieces, order``: residual of a least-squares spline (:func:`_spline_detrend`)
     - ``'diff', n``: the n-th differences (length N - n)
     - ``'medianf', n``: running median of window n, end values repeated (:func:`_med_filt_1d`)
-    - ``'rav', n``: causal running mean of window n (``lfilter(ones(n)/n, 1, y)``, zero initial state)
-    - ``'resample', up, down``: polyphase resampling by up/down (``scipy.signal.resample_poly``)
+    - ``'rav', n``: running mean of window n, complete windows only (length N - n + 1;
+      :func:`_running_mean`)
+    - ``'resample', up, down``: polyphase resampling by up/down, end values repeated
+      (:func:`pyhctsa.utils._resample_poly`)
+
+    Adding a constant to ``y`` changes no transform other than by adding it to the output of
+    ``'medianf'``, ``'rav'`` and ``'resample'``.
     """
     if kind == 'poly':
         r = np.arange(len(y), dtype=float)
@@ -175,10 +193,9 @@ def _transform(y: np.ndarray, kind: str, *params: int) -> np.ndarray:
     if kind == 'medianf':
         return _med_filt_1d(y, params[0])
     if kind == 'rav':
-        n = params[0]
-        return lfilter(np.ones(n) / n, [1], y)
+        return _running_mean(y, params[0])
     if kind == 'resample':
-        return resample_poly(y, *params)
+        return _resample_poly(y, *params)
     raise ValueError(f"Unknown transform '{kind}'")
 
 
@@ -224,9 +241,12 @@ def preproc_compare(y: ArrayLike, detrend_meth: str = 'medianf3') -> dict:
         - ``"diff<n>"``  : n successive differences, e.g., ``"diff1"``
         - ``"medianf<n>"``: running median filter of length n (end values repeated beyond
           the ends), e.g., ``"medianf3"``
-        - ``"rav<n>"``   : running mean filter of length n, e.g., ``"rav5"``
+        - ``"rav<n>"``   : running mean filter of length n, e.g., ``"rav5"`` (complete windows
+          only, so the processed series is n - 1 samples shorter)
         - ``"resample_<p>_<q>"`` : resample by the ratio p/q; e.g., ``"resample_1_2"``
-          halves the length and ``"resample_10_1"`` multiplies it by 10
+          halves the length and ``"resample_10_1"`` multiplies it by 10 (a polyphase
+          anti-aliasing filter, :func:`scipy.signal.resample_poly`, with the end values
+          repeated beyond the ends)
         - ``"logr"``     : log returns (positive data only; otherwise NaN)
         - ``"boxcox"``   : a Box-Cox transformation (positive data only; otherwise NaN)
 
@@ -374,12 +394,15 @@ def preproc_compare(y: ArrayLike, detrend_meth: str = 'medianf3') -> dict:
     return out
 
 
-def _iterate_stats(y: np.ndarray, y_d: np.ndarray) -> np.ndarray:
+def _iterate_stats(y: np.ndarray, y_d: np.ndarray, lead: int = 0) -> np.ndarray:
     """The ten statistics of ``preproc_iterate`` for one processed series ``y_d`` (and original ``y``);
-    all NaN if ``y_d`` is round-off of the processing of ``y`` (see :func:`pyhctsa.utils._is_roundoff`)."""
+    all NaN if ``y_d`` is round-off of the processing of ``y`` (see :func:`pyhctsa.utils._is_roundoff`).
+    ``lead`` is the number of samples at the start of ``y`` without a counterpart in ``y_d``: the
+    cross-correlations and distance compare ``y_d`` with ``y[lead:]``."""
     f = np.full(10, np.nan)
     if _is_roundoff(y_d, y):
         return f
+    y_part = y[lead:]  # the samples of the original that y_d is compared with
     y = z_score(y)
     y_d = z_score(y_d)
 
@@ -400,7 +423,8 @@ def _iterate_stats(y: np.ndarray, y_d: np.ndarray) -> np.ndarray:
     f[6] = outlier_test(y_d, 5, 'mean')
 
     # Cross-correlation with, and distance to, the original signal
-    if len(y) == len(y_d):
+    if len(y_part) == len(y_d):
+        y = z_score(y_part) if lead else y
         norm = np.sqrt(np.sum(y ** 2) * np.sum(y_d ** 2))
         f[7] = np.dot(y[:-1], y_d[1:]) / norm  # lag -1 of xcorr(y, y_d, 1, 'coeff')
         f[8] = np.dot(y[1:], y_d[:-1]) / norm  # lag +1
@@ -454,9 +478,12 @@ def preproc_iterate(y: ArrayLike, dt_meth: str = 'diff') -> dict:
         - ``"spline"``: remove a least-squares cubic spline with 1, ..., 20 pieces
         - ``"diff"``: take incremental differences, 1, ..., 5 times
         - ``"medianf"``: a median filter with 25 window lengths from 1 to N/25
-        - ``"rav"``: a running mean filter with 25 window lengths from 1 to N/25
+        - ``"rav"``: a running mean filter with 25 window lengths n from 1 to N/25 (the means
+          of the N - n + 1 complete windows)
         - ``"resampleup"``: progressively upsample the series, by factors 1, ..., 20
         - ``"resampledown"``: progressively downsample the series, by factors 1, ..., 20
+
+        The median filter and the resampling repeat the end values of the series beyond its ends.
 
         Default is ``"diff"``.
 
@@ -484,12 +511,14 @@ def preproc_iterate(y: ArrayLike, dt_meth: str = 'diff') -> dict:
         - ``normdiff``: the distance between the original and processed series,
           norm(y - y_processed) / N
 
-        The last three statistics need the processed series to be as long as the original, so
-        they are NaN for ``'diff'`` and the resampling methods. All outputs are NaN if, at any
-        strength, the processed series has no variation beyond floating-point round-off (a
-        standard deviation of at most 10*N*eps times the root-mean-square of the original, a
-        bound on the rounding error of the processing; as in :func:`preproc_compare`), as
-        statistics of round-off are not meaningful. Small but genuine variation is computed.
+        The last three statistics need a processed value for each time, so they are NaN for
+        ``'diff'`` and the resampling methods. For ``'rav'``, each running mean is compared with
+        the last sample of its window (so not the first n - 1 samples of the original). All
+        outputs are NaN if, at any strength, the processed series has no variation beyond
+        floating-point round-off (a standard deviation of at most 10*N*eps times the
+        root-mean-square of the original, a bound on the rounding error of the processing; as in
+        :func:`preproc_compare`), as statistics of round-off are not meaningful. Small but
+        genuine variation is computed.
     """
     y = np.asarray(y, dtype=float).ravel()
     N = len(y)
@@ -516,7 +545,8 @@ def preproc_iterate(y: ArrayLike, dt_meth: str = 'diff') -> dict:
             spec = ('resample', 1, n)
         else:  # diff, medianf, rav
             spec = (dt_meth, n)
-        outmat[q] = _iterate_stats(y, _transform(y, *spec))
+        # (the running mean starts at the end of its first complete window)
+        outmat[q] = _iterate_stats(y, _transform(y, *spec), lead=n - 1 if dt_meth == 'rav' else 0)
 
     names = ['statav5', 'swms5_2', 'swss5_2', 'gauss1_kd', 'gauss1_hsqrt', 'norm_kscomp',
              'ol', 'xcn1', 'xc1', 'normdiff']

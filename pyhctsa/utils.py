@@ -19,7 +19,7 @@ import numpy as np
 from numpy.typing import ArrayLike
 import pandas as pd
 from scipy import fft as sp_fft
-from scipy.signal import correlate
+from scipy.signal import correlate, resample_poly
 from scipy.spatial import cKDTree
 from scipy.special import xlogy
 from scipy.stats import chi2, norm, rankdata
@@ -916,6 +916,43 @@ def make_buffer(y: ArrayLike, buffer_size: int) -> np.ndarray:
     y_buffer = y_buffer.reshape((num_buffers,buffer_size))
 
     return y_buffer
+
+def _resample_poly(y: ArrayLike, up: int, down: int, **kwargs) -> np.ndarray:
+    """
+    Polyphase resampling of a series by ``up/down``, with its end values repeated beyond the ends.
+
+    Parameters
+    ----------
+    y : array-like
+        1-D series of length N.
+    up, down : int
+        The resampling ratio (>= 1).
+    **kwargs
+        Passed to :func:`scipy.signal.resample_poly` (e.g., ``window``).
+
+    Returns
+    -------
+    numpy.ndarray
+        The resampled series, of length ``ceil(N * up / down)``.
+
+    Notes
+    -----
+    The anti-aliasing filter reaches ``10 * max(up, down) / up`` input samples (for ``up`` and
+    ``down`` without a common factor) either side of each output sample, so outputs nearer the ends
+    than this need values beyond the series. :func:`scipy.signal.resample_poly` takes them to be zero
+    by default, which adds a transient toward zero at each end, with a size set by the distance of the
+    end values from zero. Here the first and last values are repeated instead: the output then follows
+    the level of the series up to its ends, wherever that level is.
+
+    The mean is removed before filtering and added back after it, so that a constant added to the
+    series is added to the output (to within rounding). The repeated end values are not enough for
+    this when ``up > 1``: the interleaved output samples are computed with different subsets of the
+    filter coefficients, whose sums differ slightly (by about 1e-3), so a constant would gain a ripple.
+    """
+    y = np.asarray(y, dtype=float)
+    mean = np.mean(y)
+    return mean + resample_poly(y - mean, up, down, padtype='edge', **kwargs)
+
 
 def frame_signal(x: ArrayLike, n: int, p: int = 0) -> np.ndarray:
     """Split a signal into frames (columns) of length ``n``, optionally overlapping.
