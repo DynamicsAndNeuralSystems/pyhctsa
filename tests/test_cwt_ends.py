@@ -89,3 +89,13 @@ def test_registered_features_of_a_trend_reflect_the_noise_and_not_the_ends(w_nam
     # a straight line with a little noise: without a transient, the largest power is not concentrated at the ends
     y = z_score(np.arange(1000) + 10 * np.random.default_rng(0).standard_normal(1000))
     assert cwt(y, w_name)['pover99'] < 0.2
+
+
+@pytest.mark.parametrize('w_name', WAVELETS)
+def test_mean_coefficient_depends_only_on_the_ends_and_is_not_an_output(w_name):
+    y = _ar1(1000)
+    changed = y.copy()
+    changed[130:870] = 3 * _ar1(740, seed=1) + 5
+    means = [np.mean(_transform(x, w_name)) for x in (y, changed)]
+    assert means[1] == pytest.approx(means[0], abs=1e-4)
+    assert 'meanC' not in cwt(y, w_name)

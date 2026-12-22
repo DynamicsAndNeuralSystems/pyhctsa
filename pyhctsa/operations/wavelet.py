@@ -294,8 +294,8 @@ def cwt(y: ArrayLike, w_name: str = 'db3', max_scale: int = 32) -> dict:
     # 1) Coefficients, coeffs
     abs_coeffs = np.abs(coeffs)
     out = {}
-    out['meanC'] = np.mean(coeffs)
-
+    # (the mean of the coefficients is not an output: a wavelet integrates to zero, so only samples near
+    # the ends of the series contribute to it)
     out['meanabsC'] = np.mean(abs_coeffs)
     out['medianabsC'] = np.median(abs_coeffs)
     out['maxabsC'] = np.max(abs_coeffs)
