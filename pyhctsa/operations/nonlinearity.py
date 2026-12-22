@@ -4816,3 +4816,213 @@ def lyap_spec(y: ArrayLike, tau_method: Union[int, str] = 1, m: int = 3, k_nn: i
         pos_k = int(below[0])  # the number of leading exponents whose cumulative sum is not negative
         out['KYdim'] = 0.0 if pos_k == 0 else pos_k + cum[pos_k - 1] / abs(le[pos_k])
     return out
+
+
+# ------------------------------------------------------------------------------
+# Local finite-time divergence of nearest neighbors (an analogue of the fast Lyapunov indicator)
+# ------------------------------------------------------------------------------
+
+_LD_MAX_TIES = 100  # the most equally near neighbors local_divergence pairs with one reference point
+
+
+@dict_output
+def local_divergence(y: ArrayLike, embed_params: Union[list, tuple] = ('mi', ('fnn', 0.05)),
+                     horizon: Union[int, float, list, tuple] = ('ac1e', 2),
+                     theiler_win: Union[int, float, list, tuple] = ('ac1e', 1),
+                     max_n: Union[int, str] = 5000) -> Union[dict, float]:
+    """
+    How unevenly nearby trajectories separate: the distribution, over the reconstructed state
+    space, of a local finite-time divergence of nearest neighbors.
+
+    Each point :math:`x_i` of the delay embedding is paired with its nearest neighbor
+    :math:`x_j` outside a Theiler window, at distance :math:`d_i`, and the pair is followed for
+    T steps. Its local divergence is the largest log-growth of their separation within that
+    horizon,
+
+    .. math:: g_i = \\max_{1 \\le t \\le T} \\log \\frac{\\lVert x_{i+t} - x_{j+t} \\rVert}{d_i},
+
+    a data-driven counterpart of the fast Lyapunov indicator (FLI) of Froeschlé et al. [1]_,
+    the supremum over a finite horizon of the log-norm of a tangent vector started from one
+    initial condition. Here the perturbation is the displacement to a neighbor that the
+    trajectory itself provides, as in Rosenstein et al.'s estimate of the largest Lyapunov
+    exponent [2]_ (see :func:`largest_lyap`), which averages the log-separation curves over
+    all reference points into one global exponent. This operation instead keeps one value per
+    reference point and summarizes their distribution, which captures how heterogeneous the
+    predictability is. It separates series whose divergence is uniform over the attractor
+    (uniformly regular, chaotic, or noisy) from those that alternate between regular and
+    sensitive regions, as near the chaotic saddles behind transient chaos and intermittency.
+
+    Because a neighbor that starts closer has further to separate, each :math:`g_i` is
+    divided by the growth that would take the pair to the typical distance between unrelated
+    states, :math:`h_i = g_i / \\log(D / d_i)`, where :math:`D = \\sqrt{2 \\sum_k
+    \\mathrm{Var}(x_k)}` is the root-mean-square distance between two independent points of
+    the embedding. :math:`h_i` is near 0 for a pair that stays together, near 1 for one that
+    decorrelates within the horizon (as for noise), and can exceed 1 or fall below 0. The
+    distribution summaries are of :math:`h_i`. Both :math:`g_i` and :math:`h_i` are invariant
+    to rescaling the series. Reference points whose neighbor is at zero distance (a repeated
+    state) or no closer than :math:`D` are skipped. When several neighbors are equally near
+    (within 1e-12 of :math:`D`), as for quantized data, each is paired with the reference point
+    and their values are averaged (up to the 100 earliest), so that the result does not depend
+    on the order in which neighbors are searched. A pair that merges at every step of the
+    horizon is left out.
+
+    References
+    ----------
+    .. [1] C. Froeschlé, E. Lega, and R. Gonczi, "Fast Lyapunov indicators. Application to
+        asteroidal motion", Celestial Mechanics and Dynamical Astronomy 67, 41-62 (1997).
+        DOI: 10.1023/A:1008276418601
+    .. [2] M. T. Rosenstein, J. J. Collins, and C. J. De Luca, "A practical method for
+        calculating largest Lyapunov exponents from small data sets", Physica D 65(1-2),
+        117-134 (1993). DOI: 10.1016/0167-2789(93)90009-P
+
+    Parameters
+    ----------
+    y : array-like
+        Input time series.
+    embed_params : [tau, m], optional
+        Embedding parameters, as in :func:`largest_lyap`. Default is ``['mi', ['fnn', 0.05]]``.
+    horizon : int, float, or ``['ac1e', k]``, optional
+        The number of steps T to follow each pair: a number of steps, or ``['ac1e', k]`` (or
+        ``['ac', k]``) for ``k`` times the autocorrelation time (see
+        :func:`pyhctsa.utils.theiler_window`). At least 5. Default is ``['ac1e', 2]``.
+    theiler_win : int, float, or ``['ac1e', k]``, optional
+        The Theiler window of time-correlated points excluded as neighbors. Default is
+        ``['ac1e', 1]``.
+    max_n : int or 'full', optional
+        The maximum number of samples (the series is cropped to its first ``max_n``), or
+        ``'full'``. Default is 5000.
+
+    Returns
+    -------
+    dict
+        ``g_mean`` and ``g_std``: the mean and standard deviation of the unnormalized local
+        divergences :math:`g_i` (natural-log units over the whole horizon). Of the normalized
+        divergences :math:`h_i`: ``mean``, ``median``, ``std``, ``iqr``, ``q10`` and ``q90``
+        (10th and 90th percentiles), ``skew``, ``bimodality`` (Sarle's bimodality coefficient,
+        above 5/9 for a bimodal or strongly skewed distribution), ``frac_saturate`` (the
+        proportion with :math:`h_i \\ge 0.9`, pairs that decorrelate within the horizon),
+        ``ac_disjoint`` (the correlation of :math:`h_i` with :math:`h_{i+L}` at the shortest
+        lag L whose windows share no samples, the persistence along the trajectory of regions
+        of high or low divergence), and ``tmax_mean`` (the mean time of each pair's largest
+        separation as a proportion of T: near 1 while separation is still growing at the
+        horizon, smaller when it saturates or oscillates). Also ``frac_contract``, the
+        proportion with :math:`g_i \\le 0` (pairs that never separate beyond their starting
+        distance). NaN if the embedding, horizon, or Theiler window cannot be set, or the
+        series is too short for at least 100 embedded points to follow.
+    """
+    from scipy.spatial import cKDTree
+    from scipy.stats import kurtosis, skew
+
+    y = _check_max_n(np.asarray(y, dtype=float).ravel(), max_n, 'local_divergence')
+    n = y.size
+
+    T = _theiler_int(y, horizon, n, what='the horizon', reason='No autocorrelation time')
+    if T is None:
+        return np.nan
+    T = max(T, 5)
+    theiler = _theiler_int(y, theiler_win, n, reason='No autocorrelation time')
+    if theiler is None:
+        return np.nan
+
+    tau, m = _embed_tau_m(y, embed_params)
+    if np.isnan(tau):
+        logger.warning('Could not determine embedding parameters for this time series')
+        return np.nan
+    tau, m = int(tau), int(m)
+    try:
+        X = time_delay_embed(y, m, tau)
+    except ValueError as e:
+        logger.warning(str(e))
+        return np.nan
+    n_ref = X.shape[0] - T  # reference points (and candidate neighbors) that can be followed T steps
+    if n_ref < max(100, 2 * theiler + 10):
+        logger.warning(f'Time series too short (N = {n}) for local_divergence with horizon {T} and '
+                       f'Theiler window {theiler}')
+        return np.nan
+
+    # The typical distance between unrelated states: the root-mean-square distance between two
+    # independent draws from the embedded points, sqrt(2 * total variance) (no sampling, so no
+    # aliasing with a cycle of the series)
+    d_ref = np.sqrt(2 * np.sum(np.var(X, axis=0)))
+    if not d_ref > 0:
+        return np.nan
+
+    tol = 1e-12 * d_ref  # distances closer than this are equal
+    dist, idx = _knn_theiler(X[:n_ref], 1, theiler)
+    d0 = dist[:, 0]
+    # skip neighbors at zero distance (the same state revisited) or no closer than unrelated states
+    ok = (idx[:, 0] >= 0) & (d0 > tol) & (d0 < d_ref)
+    ref = np.flatnonzero(ok)
+    if ref.size < 50:
+        logger.warning('Too few reference points with a close, distinct nearest neighbor for '
+                       'local_divergence')
+        return np.nan
+
+    # Every neighbor equally near (within tol) is paired with its reference point, with weight one
+    # over their number, so that the result does not depend on the order of the neighbor search
+    balls = cKDTree(X[:n_ref]).query_ball_point(X[ref], d0[ref] + tol)
+    pi, pj, pw = [], [], []
+    for r, ball in zip(ref, balls):
+        nb = np.sort(np.asarray(ball, dtype=np.intp))
+        nb = nb[np.abs(nb - r) > theiler][:_LD_MAX_TIES]
+        if nb.size == 0:  # (not expected: the ball holds the neighbor found above)
+            nb = idx[r, :1]
+        pi.append(np.full(nb.size, r))
+        pj.append(nb)
+        pw.append(np.full(nb.size, 1.0 / nb.size))
+    pi, pj, pw = np.concatenate(pi), np.concatenate(pj), np.concatenate(pw)
+    pd0 = d0[pi]
+
+    t = np.arange(1, T + 1)
+    sep = np.empty((pi.size, T))
+    for c in range(0, pi.size, 2000):  # in blocks, to bound memory
+        D = np.linalg.norm(X[pi[c:c + 2000, None] + t] - X[pj[c:c + 2000, None] + t], axis=2)
+        with np.errstate(divide='ignore'):
+            sep[c:c + 2000] = np.log(D / pd0[c:c + 2000, None])
+    g_p = np.max(sep, axis=1)  # the local divergence of each pair (log-growth over the horizon)
+    tmax_p = (np.argmax(sep, axis=1) + 1) / T
+    fin = np.isfinite(g_p)  # a pair that merges at every step has no finite divergence
+    pi, pw, g_p, tmax_p, pd0 = pi[fin], pw[fin], g_p[fin], tmax_p[fin], pd0[fin]
+    h_p = g_p / np.log(d_ref / pd0)  # the proportion of the room to unrelated states used
+
+    # the weighted mean over each reference point's tied neighbors
+    wsum = np.bincount(pi, pw, n_ref)
+    has = wsum > 0
+    i = np.flatnonzero(has)
+    if i.size < 50:
+        return np.nan
+    g = np.bincount(pi, pw * g_p, n_ref)[has] / wsum[has]
+    h = np.bincount(pi, pw * h_p, n_ref)[has] / wsum[has]
+    tmax = np.bincount(pi, pw * tmax_p, n_ref)[has] / wsum[has]
+    h_all = np.full(n_ref, np.nan)
+    h_all[i] = h
+
+    out = {}
+    out['g_mean'] = np.mean(g)
+    out['g_std'] = _sample_std(g)
+    out['mean'] = np.mean(h)
+    out['median'] = np.median(h)
+    out['std'] = _sample_std(h)
+    out['iqr'] = _iqr(h)
+    out['q10'], out['q90'] = _quantile(h, [0.1, 0.9])
+    if out['std'] > 0:
+        k = h.size
+        sk = skew(h, bias=False)
+        ku = kurtosis(h, bias=False)  # excess kurtosis
+        out['skew'] = sk
+        out['bimodality'] = (sk ** 2 + 1) / (ku + 3 * (k - 1) ** 2 / ((k - 2) * (k - 3)))
+    else:
+        out['skew'] = out['bimodality'] = np.nan
+    out['frac_contract'] = np.mean(g <= 0)
+    out['frac_saturate'] = np.mean(h >= 0.9)
+
+    # persistence along the trajectory, at the shortest lag whose windows share no samples
+    lag = T + (m - 1) * tau + 1
+    a, b = h_all[:-lag], h_all[lag:]
+    both = np.isfinite(a) & np.isfinite(b)
+    if both.sum() > 10 and np.std(a[both]) > 0 and np.std(b[both]) > 0:
+        out['ac_disjoint'] = np.corrcoef(a[both], b[both])[0, 1]
+    else:
+        out['ac_disjoint'] = np.nan
+    out['tmax_mean'] = np.mean(tmax)
+    return out
