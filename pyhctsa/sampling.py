@@ -19,9 +19,9 @@ from typing import Union
 import numpy as np
 import pandas as pd
 from numpy.typing import ArrayLike
-from scipy.signal import decimate
+from scipy.signal import decimate, firwin
 
-from .utils import _acf_fourier, get_tau
+from .utils import _acf_fourier, _resample_poly, get_tau
 
 __all__ = ['sampling_report', 'resample_dataset']
 
@@ -200,6 +200,21 @@ def _stages(factor: int) -> list:
     return stages
 
 
+def _decimate(x: np.ndarray, q: int, zero_phase: bool) -> np.ndarray:
+    """One decimation stage of :func:`resample_dataset`: :func:`scipy.signal.decimate`, except that a
+    filter that needs values beyond the series is given its end values rather than zeros."""
+    if q <= _MAX_IIR_STAGE and zero_phase:
+        return decimate(x, q)  # filtfilt, which extends the series by point reflection about its ends
+    if zero_phase:
+        # the FIR filter of scipy.signal.decimate, which would zero-pad the series
+        return _resample_poly(x, 1, q, window=firwin(20 * q + 1, 1 / q, window='hamming'))
+    # A causal filter starts at rest, as if the series had been 0 before its first sample. Relative to
+    # the first sample, that is a series that had been at its first value
+    ftype = 'iir' if q <= _MAX_IIR_STAGE else 'fir'
+    start = x[:1]  # (empty for an empty series)
+    return start + decimate(x - start, q, ftype=ftype, zero_phase=False)
+
+
 def resample_dataset(data, factor: int, zero_phase: bool = True) -> list:
     """
     Decimate every series in a dataset by one integer factor, with an anti-aliasing filter.
@@ -216,6 +231,10 @@ def resample_dataset(data, factor: int, zero_phase: bool = True) -> list:
     be split, a prime factor above 13, uses scipy's FIR filter instead (a Hamming-window FIR
     of order ``20 * stage``). The output keeps samples ``0, factor, 2 * factor, ...``, so a
     series of length ``n`` becomes ``ceil(n / factor)`` long.
+
+    Near the ends of a series the filter needs values beyond it. The zero-phase IIR filter extends
+    the series by point reflection about its end values, and the other filters repeat the end values,
+    so the output follows the level of the series up to its ends.
 
     Parameters
     ----------
@@ -264,8 +283,7 @@ def resample_dataset(data, factor: int, zero_phase: bool = True) -> list:
     for i, x in enumerate(series):
         try:
             for q in stages:
-                ftype = 'iir' if q <= _MAX_IIR_STAGE else 'fir'
-                x = decimate(x, q, ftype=ftype, zero_phase=zero_phase)
+                x = _decimate(x, q, zero_phase)
         except ValueError as err:
             raise ValueError(f"Series {i} (length {len(series[i])}) could not be decimated "
                              f"by {factor}: {err}") from err
