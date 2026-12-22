@@ -4,6 +4,7 @@ from typing import Dict, Union
 
 import numpy as np
 from ..utils import _iqr, _quantile
+from numba import njit
 from numpy.typing import ArrayLike
 from scipy import stats
 from scipy.optimize import brentq
@@ -1512,6 +1513,149 @@ def tail_index(y: ArrayLike, tail_frac: float = 0.05) -> dict:
     out['gpdLower'] = _gpd_shape(ys[k] - ys[:k])  # lower exceedances
     out['gpdAsym'] = out['gpdUpper'] - out['gpdLower']
     return out
+
+
+@njit(cache=True)
+def _convex_minorant(u: np.ndarray, c: np.ndarray, a: int, b: int, sign: int, hull: np.ndarray) -> int:
+    """Greatest convex minorant (``sign=1``) or least concave majorant (``sign=-1``) of the points
+    ``(u[i], c[i])``, ``a <= i <= b``. Writes the indices of its vertices to ``hull`` and returns their number."""
+    k = 0
+    for i in range(a, b + 1):
+        while k >= 2:  # drop the last vertex if it is on or beyond the line from the one before it to point i
+            p, q = hull[k - 2], hull[k - 1]
+            if sign * ((c[q] - c[p]) * (u[i] - u[p]) - (c[i] - c[p]) * (u[q] - u[p])) < 0:
+                break
+            k -= 1
+        hull[k] = i
+        k += 1
+    return k
+
+
+@njit(cache=True)
+def _interp_hull(u: np.ndarray, c: np.ndarray, hull: np.ndarray, k: int, out: np.ndarray) -> None:
+    """Evaluate the piecewise linear function through the ``k`` vertices ``hull`` at the points between them."""
+    for j in range(k - 1):
+        p, q = hull[j], hull[j + 1]
+        for i in range(p, q):
+            out[i] = c[p] + (c[q] - c[p]) * ((u[i] - u[p]) / (u[q] - u[p]))
+    out[hull[k - 1]] = c[hull[k - 1]]
+
+
+@njit(cache=True)
+def _dip_counts(u: np.ndarray, below: np.ndarray, upto: np.ndarray) -> float:
+    """``2 N`` times the dip, from the sorted distinct values ``u`` and the numbers of data points
+    below (``below``) and at or below (``upto``) each of them."""
+    n = len(u)
+    gcm = np.empty(n)
+    lcm = np.empty(n)
+    g_hull = np.empty(n, dtype=np.int64)
+    l_hull = np.empty(n, dtype=np.int64)
+    a, b = 0, n - 1  # the current modal interval
+    dip = 0.0
+    while a < b:
+        ng = _convex_minorant(u, below, a, b, 1, g_hull)
+        nl = _convex_minorant(u, upto, a, b, -1, l_hull)
+        _interp_hull(u, below, g_hull, ng, gcm)
+        _interp_hull(u, upto, l_hull, nl, lcm)
+
+        # the largest gap between the two curves, at a vertex of either, and the modal interval it gives:
+        # from that vertex to the nearest vertex of the other curve (above it for a vertex of the minorant,
+        # below it for a vertex of the majorant)
+        gap = -1.0
+        a_new, b_new = a, b
+        j = 0
+        for i in range(ng):
+            v = g_hull[i]
+            while l_hull[j] < v:
+                j += 1
+            if lcm[v] - gcm[v] > gap:
+                gap = lcm[v] - gcm[v]
+                a_new, b_new = v, l_hull[j]
+        j = 0
+        for i in range(nl):
+            v = l_hull[i]
+            while j + 1 < ng and g_hull[j + 1] <= v:
+                j += 1
+            if lcm[v] - gcm[v] > gap:
+                gap = lcm[v] - gcm[v]
+                a_new, b_new = g_hull[j], v
+        if gap <= dip:
+            break
+
+        # the distance from the empirical distribution to the convex part on the left of the new modal
+        # interval, and to the concave part on its right. the ends of the interval are left out: they are
+        # covered by the next pass, or are the mode itself, where a unimodal distribution may have an atom
+        for i in range(a, a_new):
+            dip = max(dip, upto[i] - gcm[i])
+        for i in range(b_new + 1, b + 1):
+            dip = max(dip, lcm[i] - below[i])
+        a, b = a_new, b_new
+    return dip
+
+
+def dip_statistic(y: ArrayLike, do_normalize: bool = True) -> float:
+    """
+    Hartigan's dip statistic: how far the distribution of values is from having a single mode.
+
+    The dip of [1]_ is the smallest possible value of the largest difference between the empirical
+    cumulative distribution function of the data, :math:`F_N`, and any unimodal distribution function,
+    :math:`G`,
+
+    .. math:: D = \\min_G \\max_x |F_N(x) - G(x)|,
+
+    where a unimodal distribution function is convex up to a mode and concave after it (and may jump at the
+    mode). It needs no bandwidth, number of bins, or model of the modes. By default the dip is multiplied by
+    :math:`\\sqrt{N}`. For data with a single mode the dip shrinks as :math:`N` grows, in proportion to
+    :math:`1/\\sqrt{N}` for a uniform distribution (the reference of the test in [1]_) and somewhat faster
+    for one with a pronounced peak, so the raw dip mostly reflects the length of the series unless the modes
+    are well separated. :math:`\\sqrt{N} D` is about 0.4 for uniform data of any length.
+
+    The minimum is found as described in [1]_, from the greatest convex minorant and the least concave
+    majorant of :math:`F_N` on an interval that contains the mode. The interval starts as the full range and
+    is narrowed around the point at which the two curves are furthest apart, until they are no further
+    apart than :math:`F_N` is from the convex curve on the left of the interval and from the concave curve on
+    its right. The dip is half of that distance.
+
+    The dip depends only on the order-free distribution of values, and is unchanged by shifting, rescaling
+    or reflecting them.
+
+    References
+    ----------
+    .. [1] J. A. Hartigan and P. M. Hartigan, "The Dip Test of Unimodality", The Annals of Statistics
+        13(1), 70-84 (1985). DOI: 10.1214/aos/1176346577
+
+    Parameters
+    ----------
+    y : array-like
+        The input time series.
+    do_normalize : bool, optional
+        Whether to multiply the dip by :math:`\\sqrt{N}` (True, the default) or return the dip itself
+        (False), which lies between :math:`1/(2N)` and 1/4 for distinct values.
+
+    Returns
+    -------
+    float
+        The dip statistic: larger the further the values are from having a single mode. It is 0 for a
+        constant series (a single point is unimodal), and NaN if there are no values or any is not finite.
+
+    Notes
+    -----
+    Repeated values are treated as the definition requires: a unimodal distribution can have an atom only at
+    its mode, so data recorded on a coarse grid have a raised dip (at least half the proportion of the data at
+    the second most common value) even if the quantity measured has a single mode. For two or more modes the
+    normalized dip grows as :math:`\\sqrt{N}`. The dip does not count modes, is small for a mode with little
+    weight, and does not use the time order: a level shift and rapid switching between the same two levels
+    give the same value. A slowly varying series also tends to have a raised dip, because it visits few
+    independent values.
+    """
+    y = np.sort(np.asarray(y, dtype=float).ravel())
+    n = len(y)
+    if n == 0 or not np.isfinite(y).all():
+        return np.nan
+    first = np.flatnonzero(np.concatenate(([True], y[1:] > y[:-1])))  # the first of each set of equal values
+    counts = np.append(first, n).astype(float)
+    dip = _dip_counts(y[first], counts[:-1], counts[1:]) / (2 * n)
+    return float(dip * np.sqrt(n)) if do_normalize else float(dip)
 
 
 def _fmt_threshold(prefix: str, thr: float) -> str:
