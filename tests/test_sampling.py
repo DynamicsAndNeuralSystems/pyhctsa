@@ -141,6 +141,24 @@ def test_resample_large_factor_staged():
         assert np.all(np.isfinite(out))
 
 
+@pytest.mark.parametrize('factor', [17, 34])  # 17 > 13: scipy's FIR filter; 34: that and an IIR stage
+def test_resample_dataset_fir_has_no_end_transient(factor):
+    y = _ar1(0.7, 3400, 0)
+    a, b = resample_dataset([y, y + 100], factor)
+    # (the IIR filter's gain at zero frequency is 1 to within its 0.05 dB ripple, in each direction)
+    shift = b - a
+    np.testing.assert_allclose(shift, shift[len(shift) // 2], atol=1e-8)
+    assert shift[0] == pytest.approx(100, rel=0.012)
+
+
+@pytest.mark.parametrize('factor', [4, 17])
+def test_resample_dataset_causal_does_not_start_from_zero(factor):
+    y = _ar1(0.7, 3400, 0)
+    a, b = resample_dataset([y, y + 100], factor, zero_phase=False)
+    np.testing.assert_allclose(b - a, 100, atol=1e-8)
+    np.testing.assert_allclose(resample_dataset(np.full(3400, 5.0), factor, zero_phase=False)[0], 5.0)
+
+
 @pytest.mark.parametrize('factor', [0, -2, 2.5, np.nan, '3', True, None])
 def test_resample_invalid_factor(factor):
     with pytest.raises(ValueError):

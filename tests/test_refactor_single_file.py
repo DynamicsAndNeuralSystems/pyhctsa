@@ -20,7 +20,6 @@ from fractions import Fraction
 
 import numpy as np
 import pytest
-from scipy.signal import lfilter, resample_poly
 
 from pyhctsa.operations import pre_process, spectral, surrogates, symbolic
 from pyhctsa.operations.pre_process import _med_filt_1d, _spline_detrend
@@ -68,7 +67,8 @@ def _ref_transition_matrix_shared(T):
 
 def _ref_preproc_compare_transform(y, detrend_meth):
     # copied from pyhctsa/operations/pre_process.py lines 235-270 (inside preproc_compare) on
-    # main 0fa9013, the parameterized branches only (sin, logr and boxcox are unchanged)
+    # main 0fa9013, the parameterized branches only (sin, logr and boxcox are unchanged;
+    # the running mean and resampling handle the ends of the series differently: test_filter_edges.py)
     N = len(y)
     if (m := re.fullmatch(r'poly([1-9])', detrend_meth)):
         # 1) Polynomial detrend
@@ -87,33 +87,18 @@ def _ref_preproc_compare_transform(y, detrend_meth):
     elif (m := re.fullmatch(r'medianf(\d+)', detrend_meth)):
         # 5) Median filter
         y_d = _med_filt_1d(y, int(m.group(1)))
-
-    elif (m := re.fullmatch(r'rav(\d+)', detrend_meth)):
-        # 6) Running average
-        n = int(m.group(1))
-        y_d = lfilter(np.ones(n) / n, [1], y)
-
-    elif (m := re.fullmatch(r'resample_(\d+)_(\d+)', detrend_meth)):
-        # 7) Resample
-        y_d = resample_poly(y, int(m.group(1)), int(m.group(2)))
     return y_d
 
 
 def _ref_preproc_iterate_transform(y, dt_meth, n):
     # copied from pyhctsa/operations/pre_process.py lines 498-509 (loop body of preproc_iterate)
-    # on main 0fa9013
+    # on main 0fa9013 (without the running mean and resampling: test_filter_edges.py)
     if dt_meth == 'spline':
         y_d = _spline_detrend(y, n, 4)  # n pieces, cubic
     elif dt_meth == 'diff':
         y_d = np.diff(y, n=n)
     elif dt_meth == 'medianf':
         y_d = _med_filt_1d(y, n)
-    elif dt_meth == 'rav':
-        y_d = lfilter(np.ones(n) / n, [1], y)
-    elif dt_meth == 'resampleup':
-        y_d = resample_poly(y, n, 1)
-    else:  # resampledown
-        y_d = resample_poly(y, 1, n)
     return y_d
 
 
@@ -249,6 +234,9 @@ CALLS['aaft'] = _aaft
 #   sine|ppi_diff.swms5_2_jump
 #   sine|ppi_rav.statav5_trend
 #   sine|ppi_resampledown.statav5_trend
+# Re-pinned for the handling of the series' ends in the running mean (complete windows only) and in
+# resampling (end values repeated), which were zero-padded: all pins of ppc_rav3, ppc_resample_2_1,
+# ppi_rav and ppi_resampledown.
 PINS = {('ar1', 'aaft'): {'s0_0': -0.89053590008085,
                    's0_150': -1.1088554414548837,
                    's1_7': -0.14423793297261175,
@@ -260,18 +248,18 @@ PINS = {('ar1', 'aaft'): {'s0_0': -0.89053590008085,
  ('ar1', 'ppc_poly2'): {'olbt_m2': -0.0001985513910114584,
                         'statav2': -0.8754559212615137,
                         'swss5_1': 0.07075603510318344},
- ('ar1', 'ppc_rav3'): {'statav2': -0.1557138111767727, 'swms10_1': 0.008497049918258648},
- ('ar1', 'ppc_resample_2_1'): {'olbt_m2': 0.000264033910530901, 'statav2': 0.13686278489762485},
+ ('ar1', 'ppc_rav3'): {'statav2': 0.4210358553931259, 'swms10_1': -0.07325196053939292},
+ ('ar1', 'ppc_resample_2_1'): {'olbt_m2': 0.00022572094429790246, 'statav2': 0.12310593596409378},
  ('ar1', 'ppc_spline24'): {'kscn_olapint': -0.002499004821770876,
                            'olbt_s5': 0.006316542697736803,
                            'statav2': -0.23281409201232472},
  ('ar1', 'ppi_diff'): {'ol_trend': 0.36514556556377564,
                        'statav5_trend': 0.6681859285335958,
                        'swms5_2_jump': 3.6201543132423635},
- ('ar1', 'ppi_rav'): {'normdiff_trend': 3.499183654371031,
-                      'statav5_trend': -3.6360909754290063,
-                      'xc1_jump': 8.167896116653964},
- ('ar1', 'ppi_resampledown'): {'gauss1_kd_jump': 6.339878473375589, 'statav5_trend': -2.0842010814422594},
+ ('ar1', 'ppi_rav'): {'normdiff_trend': 3.497465200323787,
+                      'statav5_trend': -1.4811790391412876,
+                      'xc1_jump': 8.438213061644854},
+ ('ar1', 'ppi_resampledown'): {'gauss1_kd_jump': 1.0422677958014093, 'statav5_trend': -1.9103039042186516},
  ('ar1', 'ss_fft'): {'area_2_1': 0.9235045547140299,
                      'area_5_3': 0.05116707705069407,
                      'logarea_2_2': -5.730415016750034,
@@ -310,18 +298,18 @@ PINS = {('ar1', 'aaft'): {'s0_0': -0.89053590008085,
  ('sine', 'ppc_poly2'): {'olbt_m2': -0.0010587479850067247,
                          'statav2': -0.4469347781418036,
                          'swss5_1': -0.018879007120733482},
- ('sine', 'ppc_rav3'): {'statav2': 0.46208363306527017, 'swms10_1': 0.00944742150062969},
- ('sine', 'ppc_resample_2_1'): {'olbt_m2': 0.00017318075243662268, 'statav2': -0.6903728466949438},
+ ('sine', 'ppc_rav3'): {'statav2': 0.31926044568532874, 'swms10_1': 0.026965069896275274},
+ ('sine', 'ppc_resample_2_1'): {'olbt_m2': 0.00015379533666034907, 'statav2': -0.8463144015128521},
  ('sine', 'ppc_spline24'): {'kscn_olapint': 0.00012320125711853393,
                             'olbt_s5': 0.0029557139117370058,
                             'statav2': 0.064889588085977},
  ('sine', 'ppi_diff'): {'ol_trend': -1.2254912098011226,
                         'statav5_trend': 2.678678002779236,
                         'swms5_2_jump': 3.0083590760933334},
- ('sine', 'ppi_rav'): {'normdiff_trend': 3.5364277295250774,
-                       'statav5_trend': -1.924271055630306,
-                       'xc1_jump': 9.728958060116113},
- ('sine', 'ppi_resampledown'): {'gauss1_kd_jump': 1.8497434256044576, 'statav5_trend': -0.13736178874508864},
+ ('sine', 'ppi_rav'): {'normdiff_trend': 3.532971182219095,
+                       'statav5_trend': 1.016939383352083,
+                       'xc1_jump': 9.836204012410901},
+ ('sine', 'ppi_resampledown'): {'gauss1_kd_jump': 2.860296179217189, 'statav5_trend': -0.4105620049654036},
  ('sine', 'ss_fft'): {'area_2_1': 0.8894188195138792,
                       'area_5_3': 0.051195476035843346,
                       'logarea_2_2': -5.205763540479876,
@@ -424,8 +412,7 @@ def test_matrix_measures_match_reference(monkeypatch):
 
 
 @pytest.mark.parametrize('meth', ['poly1', 'poly2', 'poly9', 'spline24', 'spline53', 'diff1',
-                                  'diff3', 'medianf3', 'medianf12', 'rav3', 'rav10',
-                                  'resample_1_2', 'resample_2_1', 'resample_3_7'])
+                                  'diff3', 'medianf3', 'medianf12'])
 def test_preproc_compare_transform_matches_reference(meth):
     for z in _ref_series().values():
         got = pre_process._transform(z, *pre_process._parse_transform(meth))
@@ -443,7 +430,7 @@ def _iterate_n_range(dt_meth, N):
     return n_range
 
 
-@pytest.mark.parametrize('dt_meth', ['spline', 'diff', 'medianf', 'rav', 'resampleup', 'resampledown'])
+@pytest.mark.parametrize('dt_meth', ['spline', 'diff', 'medianf'])
 def test_preproc_iterate_transform_matches_reference(monkeypatch, dt_meth):
     # record the (y, y_d) pairs preproc_iterate hands to _iterate_stats, and check each y_d
     # against the replaced loop body on the same y and n

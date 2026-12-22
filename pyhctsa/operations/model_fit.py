@@ -27,7 +27,7 @@ from ..operations.stationarity import sliding_window
 from ..toolboxes.gpml.gpml import CovSEisoNoise, gp_predict, gp_train
 from ..robust import _rank_map_gaussian, bf_exp_fit, bf_random, bf_random_seed, bf_spread_perm
 from ..toolboxes.gpml.optimizers import minimize
-from ..utils import (_ar_design, _even_split_points, _is_roundoff, _piecewise_poly_residual, dict_output, _sample_std, _stationary_cov, _stationary_sample_var, _zscore, get_tau, z_score)
+from ..utils import (_ar_design, _even_split_points, _is_roundoff, _piecewise_poly_residual, _resample_poly, dict_output, _sample_std, _stationary_cov, _stationary_sample_var, _zscore, get_tau, z_score)
 from ..utils import ljung_box
 
 
@@ -5207,7 +5207,8 @@ def gp_hyperparameters(y: ArrayLike, cov_func: Union[str, list] = 'covSEiso_covN
     resample_how : str, optional
         How to cut time series longer than ``max_n`` down to ``max_n`` points:
 
-        - ``'resample'`` (default): resample the whole series down (``scipy.signal.resample_poly``),
+        - ``'resample'`` (default): resample the whole series down (``scipy.signal.resample_poly``,
+          with the end values repeated beyond the ends),
         - ``'first'``: take the first ``max_n`` samples,
         - ``'random_i'``: take ``max_n`` random samples (unevenly spaced),
         - ``'random_consec'``: take ``max_n`` consecutive samples from a random position,
@@ -5254,7 +5255,6 @@ def gp_hyperparameters(y: ArrayLike, cov_func: Union[str, list] = 'covSEiso_covN
           standard deviation; NaN when every point in that span was sampled (e.g.,
           ``'first'``, ``'resample'``, or a series no longer than ``max_n``).
     """
-    from scipy.signal import resample_poly
     from ..toolboxes.gpml.cov import parse_cov
 
     y = np.asarray(y, dtype=float).ravel()
@@ -5293,7 +5293,7 @@ def gp_hyperparameters(y: ArrayLike, cov_func: Union[str, list] = 'covSEiso_covN
     elif N > max_n:
         if resample_how == 'resample':  # resamples the whole time series down
             f = max_n / N
-            y = resample_poly(y, int(np.ceil(f * 10000)), 10000)
+            y = _resample_poly(y, int(np.ceil(f * 10000)), 10000)
             if len(y) > max_n:
                 y = y[:max_n]
             N = len(y)
