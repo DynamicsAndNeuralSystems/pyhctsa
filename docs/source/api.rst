@@ -190,6 +190,7 @@ Distribution
    pyhctsa.operations.distribution.fit_kernel_smooth
    pyhctsa.operations.distribution.simple_fit
    pyhctsa.operations.distribution.tail_index
+   pyhctsa.operations.distribution.dip_statistic
 
 .. _entropymeths:
 

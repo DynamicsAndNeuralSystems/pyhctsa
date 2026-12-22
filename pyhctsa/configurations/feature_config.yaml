@@ -1588,6 +1588,14 @@ distribution:
       - {tail_frac: 0.1, zscore: True, exclude: ['hillUpper']}
     ordered_args: ['tail_frac']
 
+  dip_statistic:   # Hartigan's dip (distance from the nearest unimodal distribution) times sqrt(N)
+    base_name: dip_statistic
+    min_length: 4   # the dip of any three distinct values is 1/6
+    dependencies:
+    configs:
+      - {zscore: True}
+    variant_of: fit_kernel_smooth
+
 scaling:
   fluctuation_analysis:
     base_name: fluctuation_analysis

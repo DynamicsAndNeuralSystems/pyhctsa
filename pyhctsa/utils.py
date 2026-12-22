@@ -498,7 +498,7 @@ def get_dataset_features(which: str = "e1000") -> Results:
     in the same figshare record. The record also holds a feature matrix computed with hctsa, the
     MATLAB toolbox (``HCTSA_Empirical1000.mat`` or ``HCTSA_1000x1000.mat``, and the same values in
     ``hctsa_datamatrix.csv``). That is a different feature set: the 6392 features of hctsa v3.0.1,
-    with hctsa names, against pyhctsa's 6406. pyhctsa leaves out some hctsa
+    with hctsa names, against the 6406 of pyhctsa 2.0.0. pyhctsa leaves out some hctsa
     features, adds features of its own and computes some others differently, so a column of one
     matrix cannot be assumed to equal any column of the other. MATLAB users of hctsa should use the
     hctsa files; Python users should use this function, which loads the pyhctsa file only. The
