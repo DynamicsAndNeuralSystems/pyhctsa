@@ -263,6 +263,11 @@ def cwt(y: ArrayLike, w_name: str = 'db3', max_scale: int = 32) -> dict:
 
     Notes
     -----
+    Coefficients near the ends of the series need values beyond it (at scale ``a``, within about
+    ``2.5*a`` samples of an end for 'db3' and ``4*a`` for 'morl'). The series is extended there by
+    symmetric reflection, as for the discrete wavelet transforms in this module. All outputs are
+    therefore independent of a constant added to the series (to within rounding).
+
     The scaled power is relative to the mean power, ``SC = S / mean(S)`` with
     ``S = |coeffs|**2`` (so the mean of SC is 1, independent of the number of
     coefficients). ``pover99``, ``pover98``, ``pover95``, ``pover90`` and ``pover80`` are the
