@@ -1,16 +1,16 @@
 # pyhctsa candidate features: operations that are implemented, tested and documented but not yet part
 # of the default feature set (feature_config.yaml).
 #
-# The default set changes only at a minor release (features added) or a major release (features
-# removed, renamed or redefined), so that a feature matrix computed with one release can be compared
-# with another. New operations therefore land here first. They ship with every release and can be
-# computed on their own, for example to add columns to a precomputed feature matrix:
+# The default set changes only at a release that gives it a new label and lists what changed, so
+# that users can tell which feature matrices are comparable. New operations therefore land here
+# first. They ship with every release and can be computed on their own, for example to add columns
+# to a precomputed feature matrix:
 #
 #     FeatureCalculator(config_path='candidates').extract(series)
 #
-# At a minor release, candidates that are informative (not redundant with the default set), reliable
-# and fast enough are moved, with their exclude lists, into feature_config.yaml, and the precomputed
-# dataset features are recomputed. See the contributing guide.
+# Candidates that are informative (not redundant with the default set), reliable and fast enough are
+# moved, with their exclude lists, into feature_config.yaml when a new feature set is released, and
+# the precomputed dataset features are recomputed. See the contributing guide.
 #
 # The format and conventions are those of feature_config.yaml (see its header). A candidate's labels
 # must not collide with those of the default set, and an entry with no hctsa counterpart names the

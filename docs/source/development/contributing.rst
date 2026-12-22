@@ -57,23 +57,41 @@ Please try to be as detailed as possible in your report:
 
 Adding features
 ---------------
-The default feature set (``pyhctsa/configurations/feature_config.yaml``) is a contract with users: a feature matrix computed with one release should be comparable with another, and precomputed feature matrices are published for it.
-So new operations are merged straight away, but join the default set only at a release:
+The default feature set (``pyhctsa/configurations/feature_config.yaml``) changes only at a release, and then in one step, so that users can tell which feature matrices are comparable.
+Between releases, new operations are merged to ``main`` as candidates, outside the default set:
 
 1. **Add the operation to the candidates configuration.**
    Merge the function, its tests and its docstring to ``main`` with an entry in ``pyhctsa/configurations/candidates.yaml`` (not ``feature_config.yaml``), and list it in the API reference.
    Candidates ship with every release and can be computed with ``FeatureCalculator(config_path='candidates')``.
    An entry with no hctsa counterpart names the default-set entry it builds on with ``variant_of``.
-2. **Screen candidates before a minor release.**
+2. **Screen candidates before a new feature set.**
    Compute each candidate over Empirical1000 and the 1000×1000 collection, and record in its pull request: its largest rank correlation with any default feature (redundancy), its split-half reliability, the proportion of series on which it is NaN, and its run time.
    Drop outputs that duplicate another of its own outputs with ``exclude``.
-3. **Promote at a minor release.**
-   Move the candidates that pass into ``feature_config.yaml``, recompute and republish the precomputed dataset features (updating the checksums in :func:`~pyhctsa.utils.get_dataset_features`), update the feature counts in the documentation, and list the added features in the release notes.
+3. **Promote the candidates that pass.**
+   Move them into ``feature_config.yaml`` on the ``next`` branch (see below).
 
-The feature set is versioned with the package.
-A patch release adds, removes and redefines no default feature (beyond fixing errors and NaN).
-A minor release may add features.
-Only a major release removes or renames features, or deliberately changes the values of existing ones.
+Changing the default feature set
+--------------------------------
+A pull request that changes the default feature set (the values or names of its features, or which features it contains) targets the ``next`` branch instead of ``main``.
+``next`` collects these changes until a release takes them together.
+Everything else (documentation, tests, new tools, candidates) targets ``main``, which is merged into ``next`` from time to time.
+In the pull request, list the features that are added, removed, renamed or changed in value.
+
+Versions of the feature set
+---------------------------
+The default feature set has its own label, separate from the package version: the year and a counter within that year.
+The set of pyhctsa 2.0.0 is ``2026.1``.
+Any change to the default set gives it a new label, and a release that leaves the set alone keeps the label.
+Feature matrices computed with the same feature set are comparable, whichever package versions computed them.
+
+A release that takes the changes on ``next``:
+
+- gives the feature set a new label, stated in the release notes with the features that were added, removed, renamed or changed in value, so that users know which columns to recompute (all other columns remain comparable);
+- recomputes and republishes the precomputed dataset features, and updates the checksums in :func:`~pyhctsa.utils.get_dataset_features`;
+- updates the feature counts in the documentation.
+
+The package version does not have to be a major one for this.
+Major versions are for changes to how the code is used.
 
 Pull Request Guidelines
 -----------------------

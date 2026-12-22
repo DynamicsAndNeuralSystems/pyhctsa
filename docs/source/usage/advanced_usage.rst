@@ -149,7 +149,7 @@ Once a YAML configuration has been created (i.e., as a `.yaml` file), it can be 
     calc.extract(data)
 
 Two configurations ship with `pyhctsa` and can be named instead of given as a path.
-``'default'`` is the default feature set (``feature_config.yaml``), which changes only at a minor or major release, so that feature matrices computed with different releases can be compared.
+``'default'`` is the default feature set (``feature_config.yaml``), which changes only at a release that gives it a new label (such as ``2026.1``, the set of pyhctsa 2.0.0) and lists the changed features in its release notes, so that you can tell which feature matrices are comparable.
 ``'candidates'`` (``candidates.yaml``) holds new features that are implemented and tested but not yet in the default set.
 Their labels never collide with the default set's, so they can be computed on their own and appended as extra columns, for example to the precomputed features of :func:`~pyhctsa.utils.get_dataset_features`:
 
